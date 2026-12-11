@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOX-SKINS — Маркетплейс скінів CS2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            🦊 <div>FOX<span>SKINS</span></div>
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="active" data-i18n="nav_buy">Купити скіни</a>
+            <a href="#" data-i18n="nav_sell">Продати скіни</a>
+            <a href="#" data-i18n="nav_trade">Обмін</a>
+            <a href="#" data-i18n="nav_faq">FAQ</a>
+        </nav>
+        <div class="header-actions">
+            <div class="lang-currency-box">
+                <select id="langSelect" class="header-select" onchange="changeLanguage()">
+                    <option value="uk">UA</option>
+                    <option value="ru">RU</option>
+                    <option value="en">EN</option>
+                </select>
+                <span class="divider">|</span>
+                <select id="currencySelect" class="header-select" onchange="changeCurrency()">
+                    <option value="UAH">₴ UAH</option>
+                    <option value="USD">$ USD</option>
+                    <option value="EUR">€ EUR</option>
+                </select>
+            </div>
+            <button class="cart-btn" onclick="openCartModal()">
+                🛒 <span class="cart-badge" id="cartCount">0</span>
+            </button>
+            <div class="balance-box" id="userBalance" style="display: none;">6 200.00 ₴</div>
+            <button class="btn-primary" id="headerDepositBtn" onclick="openDepositModal()" data-i18n="btn_deposit" style="display: none;">+ Поповнити</button>
+
+            <button class="btn-steam-header" id="guestAuthBtn" onclick="openProfileSection('auth')">
+                🎮 <span data-i18n="btn_register_guest">Зареєструватися</span>
+            </button>
+
+            <div class="profile-menu-wrapper" id="profileMenuWrapper" style="display: none;">
+                <button class="profile-burger-btn" onclick="toggleProfileMenu(event)" id="profileBurgerBtn">
+                    <span class="user-avatar" id="headerAvatar">🦊</span>
+                    <span class="user-name-label" id="headerUsername">SteamUser_UA</span>
+                    <span class="burger-lines">☰</span>
+                </button>
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="dropdown-user-header">
+                        <div class="dropdown-user-name" id="dropdownName">SteamUser_UA</div>
+                        <div class="dropdown-user-email" id="dropdownEmail">steam_linked@fox-skins.ua</div>
+                    </div>
+                    <button class="dropdown-item" onclick="openProfileSection('profile')">
+                        <span>📊</span> <span data-i18n="menu_profile">Профіль та статистика</span>
+                    </button>
+                    <button class="dropdown-item" onclick="openProfileSection('transactions')">
+                        <span>📜</span> <span data-i18n="menu_history">Історія транзакцій</span>
+                    </button>
+                    <button class="dropdown-item" onclick="openProfileSection('referrals')">
+                        <span>🤝</span> <span data-i18n="menu_referrals">Реферальна система</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item danger" onclick="logoutAccount()">
+                        <span>🚪</span> <span data-i18n="menu_logout">Вийти з акаунту</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <aside class="sidebar">
+            <div class="filter-group">
+                <div class="filter-title" data-i18n="filter_price">Ціна</div>
+                <div class="price-inputs">
+                    <input type="number" class="input-field" id="priceFrom" placeholder="Від 0">
+                    <input type="number" class="input-field" id="priceTo" placeholder="До 200 000">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title" data-i18n="filter_wear">Якість (Знос)</div>
+                <div class="checkbox-list">
+                    <label class="checkbox-item"><input type="checkbox" checked> <span data-i18n="wear_fn">Прямо із заводу (FN)</span></label>
+                    <label class="checkbox-item"><input type="checkbox" checked> <span data-i18n="wear_mw">Трохи поношене (MW)</span></label>
+                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="wear_ft">Після польових (FT)</span></label>
+                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="wear_ww">Поношене (WW)</span></label>
+                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="wear_bs">Загартоване в боях (BS)</span></label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title" data-i18n="filter_type">Тип зброї</div>
+                <div class="checkbox-list">
+                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="type_knives">Ножі</span></label>
+                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="type_gloves">Рукавички</span></label>
+                    <label class="checkbox-item"><input type="checkbox" checked> <span data-i18n="type_rifles">Гвинтівки</span></label>
+                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="type_pistols">Пістолети</span></label>
+                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="type_sniper">Снайперські</span></label>
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%;" onclick="applyFiltersToast()" data-i18n="btn_apply">Застосувати фільтри</button>
+        </aside>
+
+        <main>
+            <div class="catalog-header">
+                <input type="text" id="searchInput" class="input-field search-box" placeholder="🔍 Пошук за назвою скіна (наприклад, Asiimov, Fade)..." onkeyup="filterSkins()">
+                
+                <select class="sort-select" id="sortSelect" onchange="sortSkins()">
+                    <option value="popular" data-i18n="sort_popular">За популярністю</option>
+                    <option value="price-asc" data-i18n="sort_asc">Спочатку дешевші</option>
+                    <option value="price-desc" data-i18n="sort_desc">Спочатку дорожчі</option>
+                </select>
+            </div>
+
+            <div class="skins-grid" id="skinsGrid"></div>
+        </main>
+
+    </div>
+
+    <div class="modal-overlay" id="depositModal" onclick="closeModalOnBg(event, 'depositModal')">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3 data-i18n="modal_title">Поповнення балансу</h3>
+                <button class="modal-close" onclick="closeDepositModal()">✕</button>
+            </div>
+
+            <div class="payment-methods">
+                <div class="method-card active" onclick="selectMethod(this, 0.05)">
+                    <span class="method-badge" data-i18n="bonus_5">+5% бонус</span>
+                    <div class="method-title" data-i18n="pay_card">💳 Картка Visa / Mastercard</div>
+                    <div class="method-sub">Приват24, Monobank, PUMB</div>
+                </div>
+                <div class="method-card" onclick="selectMethod(this, 0.03)">
+                    <span class="method-badge" data-i18n="bonus_3">+3% бонус</span>
+                    <div class="method-title">📱 Apple Pay / Google Pay</div>
+                    <div class="method-sub" data-i18n="pay_wallet_sub">Швидка оплата в 1 клік</div>
+                </div>
+                <div class="method-card" onclick="selectMethod(this, 0.15)">
+                    <span class="method-badge hot" data-i18n="bonus_15">+15% бонус</span>
+                    <div class="method-title" data-i18n="pay_skins">🔫 Скінами CS2</div>
+                    <div class="method-sub" data-i18n="pay_skins_sub">Миттєвий обмін</div>
+                </div>
+                <div class="method-card" onclick="selectMethod(this, 0.05)">
+                    <span class="method-badge" data-i18n="bonus_5">+5% бонус</span>
+                    <div class="method-title" data-i18n="pay_crypto">🪙 Криптовалюта</div>
+                    <div class="method-sub">USDT (TRC20), TON, BTC</div>
+                </div>
+            </div>
+
+            <div class="deposit-input-group">
+                <label id="depositLabel">Сума поповнення (₴)</label>
+                <input type="number" id="depositAmount" class="input-field" value="1000" min="50" oninput="calculateTotal()">
+                
+                <div class="quick-amounts" id="quickAmounts"></div>
+            </div>
+
+            <div class="bonus-info" id="bonusBanner"></div>
+
+            <div class="deposit-summary">
+                <span><span data-i18n="to_pay">До сплати:</span> <strong id="payTotal">1 000 ₴</strong></span>
+                <span><span data-i18n="will_receive">Буде зараховано:</span> <strong class="receive-amount" id="receiveTotal">1 050 ₴</strong></span>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; padding: 14px; font-size: 16px;" onclick="processDeposit()" data-i18n="btn_confirm_deposit">
+                Поповнити баланс
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="profileModal" onclick="closeModalOnBg(event, 'profileModal')">
+        <div class="modal-window modal-wide">
+            <div class="modal-header">
+                <h3 id="profileModalTitle">Профіль та статистика</h3>
+                <button class="modal-close" onclick="closeProfileModal()">✕</button>
+            </div>
+
+            <div id="sectionProfile" class="profile-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label" data-i18n="stat_bought_count">Куплено скінів</div>
+                        <div class="stat-value" id="statBoughtCount">14</div>
+                        <div class="stat-sum" id="statBoughtSum">18 450 ₴</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label" data-i18n="stat_sold_count">Продано скінів</div>
+                        <div class="stat-value" id="statSoldCount">9</div>
+                        <div class="stat-sum" id="statSoldSum">11 200 ₴</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label" data-i18n="stat_total_turnover">Загальний оборот</div>
+                        <div class="stat-value accent-val" id="statTotalCount">23</div>
+                        <div class="stat-sum" id="statTotalSum">29 650 ₴</div>
+                    </div>
+                </div>
+
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label data-i18n="label_trade_url">Steam Trade URL</label>
+                        <div class="input-with-btn">
+                            <input type="url" id="tradeUrlInput" class="input-field" value="https://steamcommunity.com/tradeoffer/new/?partner=19482710&token=xK9pLm2Q" placeholder="https://steamcommunity.com/tradeoffer/new/...">
+                            <a href="https://steamcommunity.com/my/tradeoffers/privacy" target="_blank" class="btn-secondary link-btn" data-i18n="btn_find_url">Знайти</a>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="label_email">Електронна пошта (Email)</label>
+                        <input type="email" id="profileEmailInput" class="input-field" value="steam_linked@fox-skins.ua" placeholder="example@gmail.com">
+                    </div>
+
+                    <button class="btn-primary" style="width: 100%; padding: 12px;" onclick="saveProfileSettings()" data-i18n="btn_save_settings">
+                        Зберегти налаштування
+                    </button>
+                </div>
+            </div>
+
+            <div id="sectionTransactions" class="profile-section" style="display: none;">
+                <div class="tx-list" id="transactionsList"></div>
+            </div>
+
+            <div id="sectionReferrals" class="profile-section" style="display: none;">
+                <div class="ref-banner">
+                    <div class="ref-percent">5%</div>
+                    <div>
+                        <div class="ref-title" data-i18n="ref_banner_title">Заробляй з кожного поповнення друзів</div>
+                        <div class="ref-sub" data-i18n="ref_banner_sub">Запрошуй друзів за посиланням та отримуй 5% на баланс миттєво</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom: 18px;">
+                    <div class="stat-card">
+                        <div class="stat-label" data-i18n="ref_invited">Запрошено друзів</div>
+                        <div class="stat-value">12</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label" data-i18n="ref_earned">Зароблено всього</div>
+                        <div class="stat-sum" id="refEarnedSum" style="font-size: 20px;">1 480 ₴</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-i18n="ref_link_label">Ваше реферальне посилання</label>
+                    <div class="input-with-btn">
+                        <input type="text" id="refLinkInput" class="input-field" value="https://fox-skins.ua/?ref=FOX777" readonly>
+                        <button class="btn-primary" onclick="copyRefLink()" data-i18n="btn_copy">Копіювати</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sectionAuth" class="profile-section" style="display: none;">
+                <div class="steam-auth-box">
+                    <div class="steam-auth-icon">🎮</div>
+                    <h4 class="steam-auth-title" data-i18n="steam_auth_title">Авторизація через Steam</h4>
+                    <p class="steam-auth-desc" data-i18n="steam_auth_desc">Для купівлі, продажу скінів та доступу до профілю увійдіть через ваш Steam-акаунт в один клік.</p>
+                    <button class="btn-steam" style="width: 100%; padding: 14px; font-size: 16px;" onclick="loginViaSteam()">
+                        🎮 <span data-i18n="btn_steam_login">Увійти через Steam</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay cart-overlay" id="cartModal" onclick="closeModalOnBg(event, 'cartModal')">
+        <div class="cart-drawer">
+            <div class="modal-header">
+                <h3>🛒 <span data-i18n="cart_title">Кошик</span> (<span id="cartDrawerCount">0</span>)</h3>
+                <button class="modal-close" onclick="closeCartModal()">✕</button>
+            </div>
+
+            <div class="cart-items" id="cartItemsContainer"></div>
+
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span data-i18n="cart_total">Разом до сплати:</span>
+                    <strong class="receive-amount" id="cartTotalPrice">0 ₴</strong>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-secondary" onclick="clearCart()" data-i18n="btn_clear">Очистити</button>
+                    <button class="btn-primary" style="flex: 1;" onclick="checkoutCart()" data-i18n="btn_checkout">Оплатити з балансу</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
