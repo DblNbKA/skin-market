@@ -475,6 +475,31 @@ header {
     transform: translateY(-3px);
 }
 
+.skin-card.selected-for-sell {
+    border-color: var(--accent);
+    background-color: rgba(249, 115, 22, 0.08);
+}
+
+.select-check-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-hover);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: transparent;
+}
+
+.skin-card.selected-for-sell .select-check-badge {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
 .rarity-bar {
     position: absolute;
     top: 0;
@@ -491,6 +516,7 @@ header {
 .card-top {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-size: 12px;
     color: var(--text-secondary);
     margin-bottom: 10px;
@@ -591,6 +617,190 @@ header {
     background-color: var(--accent);
     border-color: var(--accent);
     color: #fff;
+}
+
+.sell-container {
+    max-width: 1400px;
+    margin: 24px auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 24px;
+}
+
+.sell-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sell-header-left h2 {
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.inventory-badge {
+    background-color: var(--bg-hover);
+    border: 1px solid var(--border-color);
+    color: var(--accent);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.sell-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.sell-checkout-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 94px;
+}
+
+.sell-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sell-panel-header h3 {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.bonus-pill {
+    background-color: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+.sell-payout-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.payout-tab {
+    background-color: var(--bg-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.payout-tab:hover {
+    border-color: var(--text-secondary);
+}
+
+.payout-tab.active {
+    border-color: var(--accent);
+    background-color: rgba(249, 115, 22, 0.08);
+}
+
+.payout-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.payout-sub {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.selected-skins-box {
+    background-color: var(--bg-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.selected-skins-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.selected-skins-header strong {
+    color: var(--text-main);
+}
+
+.selected-skins-list {
+    max-height: 180px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.selected-mini-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.selected-mini-price {
+    color: var(--price-color);
+    font-weight: 700;
+}
+
+.sell-totals {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.sell-total-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.sell-total-line.bonus-line {
+    color: var(--price-color);
+}
+
+.sell-total-final {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+    margin-top: 4px;
+}
+
+.sell-total-final strong {
+    font-size: 19px;
+    color: var(--price-color);
 }
 
 .modal-overlay {
@@ -821,9 +1031,9 @@ header {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-height: 360px;
+    max-height: 400px;
     overflow-y: auto;
-    padding-right: 4px;
+    padding-right: 6px;
 }
 
 .tx-row {
@@ -1072,6 +1282,92 @@ header {
     border-left-color: var(--info-color);
 }
 
+.tx-card {
+    background-color: var(--bg-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: border-color 0.2s;
+}
+
+.tx-card.has-items {
+    cursor: pointer;
+}
+
+.tx-card.has-items:hover {
+    border-color: var(--accent);
+}
+
+.tx-card .tx-row {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tx-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.tx-arrow {
+    font-size: 11px;
+    color: var(--text-secondary);
+    transition: transform 0.2s ease;
+}
+
+.tx-card.open .tx-arrow {
+    transform: rotate(180deg);
+    color: var(--accent);
+}
+
+.tx-details {
+    display: none;
+    padding: 10px 14px 12px;
+    border-top: 1px solid var(--border-color);
+    background-color: rgba(11, 14, 20, 0.45);
+    flex-direction: column;
+    gap: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.tx-card.open .tx-details {
+    display: flex;
+}
+
+.tx-skin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--text-main);
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.tx-skin-wear {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-left: 6px;
+}
+
+.tx-skin-price {
+    font-weight: 700;
+    color: var(--price-color);
+    font-size: 13px;
+}
+
 @keyframes toastIn {
     from { opacity: 0; transform: translateX(30px); }
     to { opacity: 1; transform: translateX(0); }
@@ -1083,7 +1379,7 @@ header {
 }
 
 @media (max-width: 960px) {
-    .container {
+    .container, .sell-container {
         grid-template-columns: 1fr;
     }
     .nav-links, .user-name-label {

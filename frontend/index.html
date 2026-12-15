@@ -9,14 +9,14 @@
 <body>
 
     <header>
-        <div class="logo">
+        <div class="logo" onclick="switchPage('buy')" style="cursor: pointer;">
             🦊 <div>FOX<span>SKINS</span></div>
         </div>
         <nav class="nav-links">
-            <a href="#" class="active" data-i18n="nav_buy">Купити скіни</a>
-            <a href="#" data-i18n="nav_sell">Продати скіни</a>
-            <a href="#" data-i18n="nav_trade">Обмін</a>
-            <a href="#" data-i18n="nav_faq">FAQ</a>
+            <a href="#" id="navBuy" class="active" onclick="switchPage('buy'); return false;" data-i18n="nav_buy">Купити скіни</a>
+            <a href="#" id="navSell" onclick="switchPage('sell'); return false;" data-i18n="nav_sell">Продати скіни</a>
+            <a href="#" onclick="showToast(translations[currentLang].coming_soon, 'info'); return false;" data-i18n="nav_trade">Обмін</a>
+            <a href="#" onclick="showToast(translations[currentLang].coming_soon, 'info'); return false;" data-i18n="nav_faq">FAQ</a>
         </nav>
         <div class="header-actions">
             <div class="lang-currency-box">
@@ -71,7 +71,7 @@
         </div>
     </header>
 
-    <div class="container">
+    <div class="container" id="buyPage">
         
         <aside class="sidebar">
             <div class="filter-group">
@@ -123,6 +123,74 @@
 
     </div>
 
+    <div class="sell-container" id="sellPage" style="display: none;">
+        <div class="sell-inventory-panel">
+            <div class="catalog-header">
+                <div class="sell-header-left">
+                    <h2 data-i18n="sell_title">Ваш інвентар Steam</h2>
+                    <span class="inventory-badge" id="inventoryCountBadge">6</span>
+                </div>
+                <div class="sell-header-right">
+                    <input type="text" id="sellSearchInput" class="input-field search-box" placeholder="🔍 Пошук у вашому інвентарі..." onkeyup="filterInventory()">
+                    <button class="btn-secondary" onclick="selectAllInventory()" data-i18n="btn_select_all">Вибрати всі</button>
+                    <button class="btn-secondary" onclick="refreshInventory()" title="Оновити">🔄</button>
+                </div>
+            </div>
+
+            <div class="skins-grid" id="inventoryGrid"></div>
+        </div>
+
+        <aside class="sell-checkout-panel">
+            <div class="sell-panel-header">
+                <h3 data-i18n="sell_summary_title">Миттєвий продаж скінів</h3>
+                <span class="bonus-pill" data-i18n="bonus_15">+15% бонус</span>
+            </div>
+
+            <div class="sell-payout-methods">
+                <div class="payout-tab active" onclick="selectPayoutMethod(this, 'balance')">
+                    <div class="payout-title" data-i18n="payout_balance">💰 На баланс сайту</div>
+                    <div class="payout-sub" data-i18n="payout_balance_sub">Миттєво +15% бонус</div>
+                </div>
+                <div class="payout-tab" onclick="selectPayoutMethod(this, 'card')">
+                    <div class="payout-title" data-i18n="payout_card">💳 На картку UA</div>
+                    <div class="payout-sub">Visa / Mastercard</div>
+                </div>
+            </div>
+
+            <div class="form-group" id="sellCardGroup" style="display: none;">
+                <label data-i18n="label_card_number">Номер банківської картки</label>
+                <input type="text" id="sellCardInput" class="input-field" placeholder="4149 •••• •••• ••••" maxlength="19" inputmode="numeric">
+            </div>
+
+            <div class="selected-skins-box">
+                <div class="selected-skins-header">
+                    <span data-i18n="selected_items">Вибрано предметів:</span>
+                    <strong id="selectedSellCount">0</strong>
+                </div>
+                <div class="selected-skins-list" id="selectedSellList"></div>
+            </div>
+
+            <div class="sell-totals">
+                <div class="sell-total-line">
+                    <span data-i18n="base_skins_price">Вартість скінів:</span>
+                    <span id="sellBaseTotal">0 ₴</span>
+                </div>
+                <div class="sell-total-line bonus-line" id="sellBonusLine">
+                    <span data-i18n="sell_bonus_label">Бонус за поповнення (+15%):</span>
+                    <span id="sellBonusTotal">+0 ₴</span>
+                </div>
+                <div class="sell-total-final">
+                    <span data-i18n="will_receive">Буде зараховано:</span>
+                    <strong id="sellFinalTotal">0 ₴</strong>
+                </div>
+            </div>
+
+            <button class="btn-primary" style="width: 100%; padding: 14px; font-size: 16px;" onclick="confirmSellSkins()" data-i18n="btn_sell_now">
+                Продати скіни миттєво
+            </button>
+        </aside>
+    </div>
+
     <div class="modal-overlay" id="depositModal" onclick="closeModalOnBg(event, 'depositModal')">
         <div class="modal-window">
             <div class="modal-header">
@@ -141,7 +209,7 @@
                     <div class="method-title">📱 Apple Pay / Google Pay</div>
                     <div class="method-sub" data-i18n="pay_wallet_sub">Швидка оплата в 1 клік</div>
                 </div>
-                <div class="method-card" onclick="selectMethod(this, 0.15)">
+                <div class="method-card" onclick="goToSellWithSkins()">
                     <span class="method-badge hot" data-i18n="bonus_15">+15% бонус</span>
                     <div class="method-title" data-i18n="pay_skins">🔫 Скінами CS2</div>
                     <div class="method-sub" data-i18n="pay_skins_sub">Миттєвий обмін</div>
@@ -255,8 +323,8 @@
             <div id="sectionAuth" class="profile-section" style="display: none;">
                 <div class="steam-auth-box">
                     <div class="steam-auth-icon">🎮</div>
-                    <h4 class="steam-auth-title" data-i18n="steam_auth_title">Авторизація через Steam</h4>
-                    <p class="steam-auth-desc" data-i18n="steam_auth_desc">Для купівлі, продажу скінів та доступу до профілю увійдіть через ваш Steam-акаунт в один клік.</p>
+                    <h4 class="steam-auth-title" data-i18n="steam_auth_title">Реєстрація та вхід через Steam</h4>
+                    <p class="steam-auth-desc" data-i18n="steam_auth_desc">Для доступу до профілю, поповнення балансу та купівлі скінів увійдіть через ваш Steam-акаунт.</p>
                     <button class="btn-steam" style="width: 100%; padding: 14px; font-size: 16px;" onclick="loginViaSteam()">
                         🎮 <span data-i18n="btn_steam_login">Увійти через Steam</span>
                     </button>

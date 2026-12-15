@@ -89,11 +89,116 @@ const skinsData = [
     }
 ];
 
+let userInventory = [
+    {
+        invId: 501,
+        weapon: "AK-47",
+        name: "Redline",
+        wear: "FT",
+        float: 0.1840,
+        priceUAH: 950,
+        rarity: "rarity-classified",
+        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsZGHyd4_Bd1RvNQ7T_FDrw-_ng5Pu75iY1zI97bhLsvQz"
+    },
+    {
+        invId: 502,
+        weapon: "M4A4",
+        name: "The Emperor",
+        wear: "MW",
+        float: 0.0892,
+        priceUAH: 2150,
+        rarity: "rarity-covert",
+        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alDLbUlWNQ5sV1g_zMyoD0mlOx5UVrN2H6d4eQdgJsaF_W_gW9x-bmgp646p_Lm3JhuXMn4X_D30vgtE6vG64"
+    },
+    {
+        invId: 503,
+        weapon: "AWP",
+        name: "Hyper Beast",
+        wear: "FT",
+        float: 0.2410,
+        priceUAH: 1420,
+        rarity: "rarity-covert",
+        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJF-dKxmomZqPv9NLPF2DoAvJBy2rrH9NSh2wDi_RVkZm-hI9fAdwQ6Z1qB-FG-x-fng5Pu75iY17W38_6R"
+    },
+    {
+        invId: 504,
+        weapon: "USP-S",
+        name: "Cortex",
+        wear: "FN",
+        float: 0.0321,
+        priceUAH: 480,
+        rarity: "rarity-classified",
+        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWdY781lxOrH9tyl2wfk_EVrYmz1cY-VcwFsM1CEq1K9k-vth5G4vZ7Ky3M1vSMl4XfD30vg23V_7-c"
+    },
+    {
+        invId: 505,
+        weapon: "Desert Eagle",
+        name: "Printstream",
+        wear: "MW",
+        float: 0.1105,
+        priceUAH: 2680,
+        rarity: "rarity-covert",
+        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PLZTjlH7du6kb-HnvD8J_XVkjoFuMYiiLqUrNTwjQ"
+    },
+    {
+        invId: 506,
+        weapon: "Glock-18",
+        name: "Vogue",
+        wear: "FN",
+        float: 0.0214,
+        priceUAH: 390,
+        rarity: "rarity-classified",
+        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0Ob3djFN79fnzL-cluX5MrfUmm5D8dB-j_r--YXygED6qRBrMjygIteceg9rZAnRqFTvl-vngcK_tJ_IznJn7HQg4CzD30vgeR7J8u8"
+    }
+];
+
 let transactionsData = [
-    { id: 101, type: "deposit", titleUk: "Поповнення (Monobank)", titleRu: "Пополнение (Monobank)", titleEn: "Deposit (Monobank)", date: "11.12.2026, 09:42", amountUAH: 5000, isPlus: true },
-    { id: 102, type: "buy", titleUk: "Купівля AK-47 | Redline", titleRu: "Покупка AK-47 | Redline", titleEn: "Bought AK-47 | Redline", date: "10.12.2026, 18:15", amountUAH: 1250, isPlus: false },
-    { id: 103, type: "sell", titleUk: "Продаж AWP | Atheris", titleRu: "Продажа AWP | Atheris", titleEn: "Sold AWP | Atheris", date: "08.12.2026, 14:20", amountUAH: 980, isPlus: true },
-    { id: 104, type: "ref", titleUk: "Реферальний бонус", titleRu: "Реферальный бонус", titleEn: "Referral bonus", date: "05.12.2026, 21:05", amountUAH: 470, isPlus: true }
+    {
+        id: 101,
+        type: "deposit",
+        titleUk: "Поповнення (Monobank)",
+        titleRu: "Пополнение (Monobank)",
+        titleEn: "Deposit (Monobank)",
+        date: "11.12.2026, 09:42",
+        amountUAH: 5000,
+        isPlus: true
+    },
+    {
+        id: 102,
+        type: "buy",
+        titleUk: "Купівля скінів (1 шт.)",
+        titleRu: "Покупка скинов (1 шт.)",
+        titleEn: "Skins purchase (1 pcs)",
+        date: "10.12.2026, 18:15",
+        amountUAH: 1250,
+        isPlus: false,
+        items: [
+            { weapon: "AK-47", name: "Redline", wear: "FT", priceUAH: 1250 }
+        ]
+    },
+    {
+        id: 103,
+        type: "sell",
+        titleUk: "Продаж скінів на баланс (1 шт.)",
+        titleRu: "Продажа скинов на баланс (1 шт.)",
+        titleEn: "Skins sold to balance (1 pcs)",
+        date: "08.12.2026, 14:20",
+        amountUAH: 980,
+        isPlus: true,
+        items: [
+            { weapon: "AWP", name: "Atheris", wear: "MW", priceUAH: 980 }
+        ]
+    },
+    {
+        id: 104,
+        type: "ref",
+        titleUk: "Реферальний бонус",
+        titleRu: "Реферальный бонус",
+        titleEn: "Referral bonus",
+        date: "05.12.2026, 21:05",
+        amountUAH: 470,
+        isPlus: true
+    }
 ];
 
 const translations = {
@@ -175,7 +280,26 @@ const translations = {
         logged_out: "Ви вийшли з акаунту",
         login_success: "Вхід в акаунт успішний! Профіль створено.",
         auth_required: "Спочатку увійдіть в акаунт через Steam!",
-        tx_completed: "Виконано"
+        tx_completed: "Виконано",
+        sell_title: "Ваш інвентар Steam",
+        sell_search_placeholder: "🔍 Пошук у вашому інвентарі...",
+        btn_select_all: "Вибрати всі",
+        sell_summary_title: "Миттєвий продаж скінів",
+        payout_balance: "💰 На баланс сайту",
+        payout_balance_sub: "Миттєво +15% бонус",
+        payout_card: "💳 На картку UA",
+        label_card_number: "Номер банківської картки",
+        selected_items: "Вибрано предметів:",
+        base_skins_price: "Вартість скінів:",
+        sell_bonus_label: "Бонус за поповнення (+15%):",
+        btn_sell_now: "Продати скіни миттєво",
+        select_skins_first: "Оберіть хоча б один скін для продажу!",
+        enter_card_first: "Введіть номер банківської картки!",
+        sell_success_balance: "Скіни продано! На баланс зараховано",
+        sell_success_card: "Скіни продано! Виплату на картку відправлено:",
+        inventory_empty: "У вашому інвентарі немає доступних скінів",
+        inventory_refreshed: "Інвентар Steam оновлено",
+        coming_soon: "Розділ у розробці"
     },
     ru: {
         nav_buy: "Купить скины",
@@ -255,7 +379,26 @@ const translations = {
         logged_out: "Вы вышли из аккаунта",
         login_success: "Вход в аккаунт успешен! Аккаунт создан.",
         auth_required: "Сначала войдите в аккаунт через Steam!",
-        tx_completed: "Выполнено"
+        tx_completed: "Выполнено",
+        sell_title: "Ваш инвентарь Steam",
+        sell_search_placeholder: "🔍 Поиск в вашем инвентаре...",
+        btn_select_all: "Выбрать все",
+        sell_summary_title: "Мгновенная продажа скинов",
+        payout_balance: "💰 На баланс сайта",
+        payout_balance_sub: "Мгновенно +15% бонус",
+        payout_card: "💳 На карту UA",
+        label_card_number: "Номер банковской карты",
+        selected_items: "Выбрано предметов:",
+        base_skins_price: "Стоимость скинов:",
+        sell_bonus_label: "Бонус за пополнение (+15%):",
+        btn_sell_now: "Продать скины мгновенно",
+        select_skins_first: "Выберите хотя бы один скин для продажи!",
+        enter_card_first: "Введите номер банковской карты!",
+        sell_success_balance: "Скины проданы! На баланс зачислено",
+        sell_success_card: "Скины проданы! Выплата на карту отправлена:",
+        inventory_empty: "В вашем инвентаре нет доступных скинов",
+        inventory_refreshed: "Инвентарь Steam обновлён",
+        coming_soon: "Раздел в разработке"
     },
     en: {
         nav_buy: "Buy Skins",
@@ -335,7 +478,26 @@ const translations = {
         logged_out: "You have logged out",
         login_success: "Login successful! Your account is ready.",
         auth_required: "Please sign in with Steam first!",
-        tx_completed: "Completed"
+        tx_completed: "Completed",
+        sell_title: "Your Steam Inventory",
+        sell_search_placeholder: "🔍 Search your inventory...",
+        btn_select_all: "Select All",
+        sell_summary_title: "Instant Skin Sale",
+        payout_balance: "💰 Site Balance",
+        payout_balance_sub: "Instant +15% bonus",
+        payout_card: "💳 Bank Card",
+        label_card_number: "Bank Card Number",
+        selected_items: "Items selected:",
+        base_skins_price: "Skins value:",
+        sell_bonus_label: "Deposit bonus (+15%):",
+        btn_sell_now: "Sell Skins Instantly",
+        select_skins_first: "Select at least one skin to sell!",
+        enter_card_first: "Enter your bank card number!",
+        sell_success_balance: "Skins sold! Credited to balance:",
+        sell_success_card: "Skins sold! Payout sent to card:",
+        inventory_empty: "No available skins in your inventory",
+        inventory_refreshed: "Steam inventory refreshed",
+        coming_soon: "Section in development"
     }
 };
 
@@ -352,6 +514,10 @@ let currentBonusPercent = 0.05;
 let currentSkinsList = [...skinsData];
 let cart = [];
 
+let selectedInventoryIds = new Set();
+let sellPayoutType = "balance";
+let currentInventoryList = [...userInventory];
+
 let userState = {
     isLoggedIn: false,
     username: "SteamUser_UA",
@@ -363,6 +529,34 @@ let userState = {
     soldSumUAH: 11200,
     refEarnedUAH: 1480
 };
+
+function switchPage(page) {
+    const buyPage = document.getElementById('buyPage');
+    const sellPage = document.getElementById('sellPage');
+    const navBuy = document.getElementById('navBuy');
+    const navSell = document.getElementById('navSell');
+
+    if (page === 'sell') {
+        buyPage.style.display = 'none';
+        sellPage.style.display = 'grid';
+        navBuy.classList.remove('active');
+        navSell.classList.add('active');
+        renderInventory(currentInventoryList);
+        updateSellSummary();
+    } else {
+        sellPage.style.display = 'none';
+        buyPage.style.display = 'grid';
+        navSell.classList.remove('active');
+        navBuy.classList.add('active');
+        renderSkins(currentSkinsList);
+    }
+}
+
+function goToSellWithSkins() {
+    closeDepositModal();
+    switchPage('sell');
+    selectPayoutMethod(document.querySelector('.payout-tab'), 'balance');
+}
 
 function showToast(message, type = "success") {
     const container = document.getElementById('toastContainer');
@@ -394,6 +588,221 @@ function formatMoney(amountInUAH, showDecimals = false) {
 
 function updateBalanceDisplay() {
     document.getElementById('userBalance').innerText = formatMoney(balanceUAH, true);
+}
+
+function createSkinCardHTML(item, options = {}) {
+    const {
+        mode = 'buy',
+        isSelected = false,
+        btnText = '',
+        onClickAttr = ''
+    } = options;
+
+    const floatPercent = Math.min(item.float * 100, 100);
+    const priceFormatted = formatMoney(item.priceUAH, false);
+
+    const topRightBadge = mode === 'buy'
+        ? `<span class="discount-badge">${item.discount}</span>`
+        : `<span class="select-check-badge">${isSelected ? '✓' : ''}</span>`;
+
+    const buyButton = mode === 'buy'
+        ? `<button class="btn-buy" onclick="addToCart(${item.id})">${btnText}</button>`
+        : '';
+
+    const cardClass = isSelected ? 'skin-card selected-for-sell' : 'skin-card';
+    const cardClick = mode === 'sell' ? `onclick="${onClickAttr}" style="cursor: pointer;"` : '';
+
+    return `
+        <div class="${cardClass}" ${cardClick}>
+            <div class="rarity-bar ${item.rarity}"></div>
+            <div class="card-top">
+                <span>${item.wear}</span>
+                ${topRightBadge}
+            </div>
+            <div class="skin-img-wrapper">
+                <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/200x120/1A2130/8B95A7?text=CS2+Skin'">
+            </div>
+            <div>
+                <div class="skin-weapon">${item.weapon}</div>
+                <div class="skin-name" title="${item.name}">${item.name}</div>
+                <div class="float-bar-container">
+                    <div class="float-text">
+                        <span>Float</span>
+                        <span>${item.float}</span>
+                    </div>
+                    <div class="float-bar">
+                        <div class="float-pointer" style="left: ${floatPercent}%;"></div>
+                    </div>
+                </div>
+                <div class="card-bottom">
+                    <div class="skin-price">${priceFormatted}</div>
+                    ${buyButton}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function renderInventory(data) {
+    const grid = document.getElementById('inventoryGrid');
+    const dict = translations[currentLang];
+    document.getElementById('inventoryCountBadge').innerText = userInventory.length;
+
+    if (data.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-secondary);">${dict.inventory_empty}</div>`;
+        return;
+    }
+
+    grid.innerHTML = data.map(item => createSkinCardHTML(item, {
+        mode: 'sell',
+        isSelected: selectedInventoryIds.has(item.invId),
+        onClickAttr: `toggleInventoryItem(${item.invId})`
+    })).join('');
+}
+
+function toggleInventoryItem(invId) {
+    if (selectedInventoryIds.has(invId)) {
+        selectedInventoryIds.delete(invId);
+    } else {
+        selectedInventoryIds.add(invId);
+    }
+    renderInventory(currentInventoryList);
+    updateSellSummary();
+}
+
+function selectAllInventory() {
+    if (selectedInventoryIds.size === currentInventoryList.length) {
+        selectedInventoryIds.clear();
+    } else {
+        currentInventoryList.forEach(item => selectedInventoryIds.add(item.invId));
+    }
+    renderInventory(currentInventoryList);
+    updateSellSummary();
+}
+
+function filterInventory() {
+    const query = document.getElementById('sellSearchInput').value.toLowerCase();
+    currentInventoryList = userInventory.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.weapon.toLowerCase().includes(query)
+    );
+    renderInventory(currentInventoryList);
+}
+
+function refreshInventory() {
+    currentInventoryList = [...userInventory];
+    renderInventory(currentInventoryList);
+    showToast(translations[currentLang].inventory_refreshed, "info");
+}
+
+function selectPayoutMethod(tabEl, type) {
+    document.querySelectorAll('.payout-tab').forEach(t => t.classList.remove('active'));
+    if (tabEl) tabEl.classList.add('active');
+    sellPayoutType = type;
+
+    document.getElementById('sellCardGroup').style.display = type === 'card' ? 'block' : 'none';
+    document.getElementById('sellBonusLine').style.display = type === 'balance' ? 'flex' : 'none';
+    updateSellSummary();
+}
+
+function updateSellSummary() {
+    const selectedItems = userInventory.filter(item => selectedInventoryIds.has(item.invId));
+    const listContainer = document.getElementById('selectedSellList');
+    document.getElementById('selectedSellCount').innerText = selectedItems.length;
+    listContainer.innerHTML = '';
+
+    let baseUAH = 0;
+
+    selectedItems.forEach(item => {
+        baseUAH += item.priceUAH;
+        listContainer.innerHTML += `
+            <div class="selected-mini-item">
+                <span>${item.weapon} | ${item.name} (${item.wear})</span>
+                <span class="selected-mini-price">${formatMoney(item.priceUAH, false)}</span>
+            </div>
+        `;
+    });
+
+    const bonusUAH = sellPayoutType === 'balance' ? Math.round(baseUAH * 0.15) : 0;
+    const finalUAH = baseUAH + bonusUAH;
+
+    document.getElementById('sellBaseTotal').innerText = formatMoney(baseUAH, false);
+    document.getElementById('sellBonusTotal').innerText = `+${formatMoney(bonusUAH, false)}`;
+    document.getElementById('sellFinalTotal').innerText = formatMoney(finalUAH, false);
+}
+
+function confirmSellSkins() {
+    const dict = translations[currentLang];
+
+    if (!userState.isLoggedIn) {
+        openProfileSection('auth');
+        showToast(dict.auth_required, "info");
+        return;
+    }
+
+    if (selectedInventoryIds.size === 0) {
+        showToast(dict.select_skins_first, "error");
+        return;
+    }
+
+    if (sellPayoutType === 'card') {
+        const cardDigits = document.getElementById('sellCardInput').value.replace(/\D/g, '');
+        if (cardDigits.length !== 16) {
+            showToast(dict.enter_card_first, "error");
+            return;
+        }
+    }
+
+    const soldItems = userInventory.filter(item => selectedInventoryIds.has(item.invId));
+    const baseUAH = soldItems.reduce((sum, item) => sum + item.priceUAH, 0);
+    const bonusUAH = sellPayoutType === 'balance' ? Math.round(baseUAH * 0.15) : 0;
+    const finalUAH = baseUAH + bonusUAH;
+
+    userState.soldCount += soldItems.length;
+    userState.soldSumUAH += finalUAH;
+
+    if (sellPayoutType === 'balance') {
+        balanceUAH += finalUAH;
+        updateBalanceDisplay();
+    }
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('uk-UA') + ', ' + now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+    const isCardPayout = sellPayoutType === 'card';
+    transactionsData.unshift({
+        id: Date.now(),
+        type: isCardPayout ? "sell_card" : "sell",
+        titleUk: isCardPayout
+            ? `Продаж скінів на картку (${soldItems.length} шт.)`
+            : `Продаж скінів на баланс (${soldItems.length} шт.)`,
+        titleRu: isCardPayout
+            ? `Продажа скинов на карту (${soldItems.length} шт.)`
+            : `Продажа скинов на баланс (${soldItems.length} шт.)`,
+        titleEn: isCardPayout
+            ? `Skins sold to card (${soldItems.length} pcs)`
+            : `Skins sold to balance (${soldItems.length} pcs)`,
+        date: dateStr,
+        amountUAH: finalUAH,
+        isPlus: true,
+        items: soldItems.map(item => ({
+            weapon: item.weapon,
+            name: item.name,
+            wear: item.wear,
+            priceUAH: item.priceUAH
+        }))
+    });
+
+    userInventory = userInventory.filter(item => !selectedInventoryIds.has(item.invId));
+    selectedInventoryIds.clear();
+    currentInventoryList = [...userInventory];
+
+    renderInventory(currentInventoryList);
+    updateSellSummary();
+
+    const msg = sellPayoutType === 'balance'
+        ? `${dict.sell_success_balance} ${formatMoney(finalUAH, false)}`
+        : `${dict.sell_success_card} ${formatMoney(finalUAH, false)}`;
+    showToast(msg, "success");
 }
 
 function toggleProfileMenu(event) {
@@ -488,6 +897,13 @@ function saveProfileSettings() {
     showToast(translations[currentLang].settings_saved, "success");
 }
 
+function toggleTxDetails(txId) {
+    const card = document.getElementById(`tx-card-${txId}`);
+    if (card) {
+        card.classList.toggle('open');
+    }
+}
+
 function renderTransactions() {
     const list = document.getElementById('transactionsList');
     const dict = translations[currentLang];
@@ -495,23 +911,51 @@ function renderTransactions() {
 
     transactionsData.forEach(tx => {
         const title = currentLang === 'uk' ? tx.titleUk : (currentLang === 'ru' ? tx.titleRu : tx.titleEn);
-        const icon = tx.type === 'deposit' ? '💳' : (tx.type === 'buy' ? '🛒' : (tx.type === 'sell' ? '💰' : '🎁'));
+        let icon = '🎁';
+        if (tx.type === 'deposit' || tx.type === 'sell_card') {
+            icon = '💳';
+        } else if (tx.type === 'buy') {
+            icon = '🛒';
+        } else if (tx.type === 'sell') {
+            icon = '💰';
+        }
         const sign = tx.isPlus ? '+' : '-';
         const cls = tx.isPlus ? 'plus' : 'minus';
+        const hasItems = Array.isArray(tx.items) && tx.items.length > 0;
+
+        const itemsHtml = hasItems
+            ? `<div class="tx-details">
+                ${tx.items.map(item => `
+                    <div class="tx-skin-item">
+                        <div>
+                            <span>${item.weapon} | ${item.name}</span>
+                            <span class="tx-skin-wear">(${item.wear})</span>
+                        </div>
+                        <span class="tx-skin-price">${formatMoney(item.priceUAH, false)}</span>
+                    </div>
+                `).join('')}
+               </div>`
+            : '';
 
         list.innerHTML += `
-            <div class="tx-row">
-                <div class="tx-left">
-                    <div class="tx-icon">${icon}</div>
-                    <div>
-                        <div class="tx-title">${title}</div>
-                        <div class="tx-date">${tx.date}</div>
+            <div class="tx-card ${hasItems ? 'has-items' : ''}" id="tx-card-${tx.id}" ${hasItems ? `onclick="toggleTxDetails(${tx.id})"` : ''}>
+                <div class="tx-row">
+                    <div class="tx-left">
+                        <div class="tx-icon">${icon}</div>
+                        <div>
+                            <div class="tx-title">${title}</div>
+                            <div class="tx-date">${tx.date}</div>
+                        </div>
+                    </div>
+                    <div class="tx-right">
+                        <div>
+                            <div class="tx-amount ${cls}">${sign}${formatMoney(tx.amountUAH, false)}</div>
+                            <div class="tx-status">${dict.tx_completed}</div>
+                        </div>
+                        ${hasItems ? '<span class="tx-arrow">▼</span>' : ''}
                     </div>
                 </div>
-                <div>
-                    <div class="tx-amount ${cls}">${sign}${formatMoney(tx.amountUAH, false)}</div>
-                    <div class="tx-status">${dict.tx_completed}</div>
-                </div>
+                ${itemsHtml}
             </div>
         `;
     });
@@ -548,11 +992,14 @@ function changeLanguage() {
     });
 
     document.getElementById('searchInput').placeholder = dict.search_placeholder;
+    document.getElementById('sellSearchInput').placeholder = dict.sell_search_placeholder;
     document.getElementById('priceFrom').placeholder = dict.price_from;
     document.getElementById('priceTo').placeholder = dict.price_to;
     updateUserUI();
     updateDepositLabels();
     renderSkins(currentSkinsList);
+    renderInventory(currentInventoryList);
+    updateSellSummary();
     renderCart();
 }
 
@@ -566,6 +1013,8 @@ function changeCurrency() {
     renderQuickAmounts();
     calculateTotal();
     renderSkins(currentSkinsList);
+    renderInventory(currentInventoryList);
+    updateSellSummary();
     renderCart();
     renderProfileStats();
     renderTransactions();
@@ -595,45 +1044,10 @@ function renderQuickAmounts() {
 function renderSkins(data) {
     const grid = document.getElementById('skinsGrid');
     const dict = translations[currentLang];
-    grid.innerHTML = '';
-
-    data.forEach(skin => {
-        const floatPercent = Math.min(skin.float * 100, 100);
-        const priceFormatted = formatMoney(skin.priceUAH, false);
-
-        const card = `
-            <div class="skin-card">
-                <div class="rarity-bar ${skin.rarity}"></div>
-                <div class="card-top">
-                    <span>${skin.wear}</span>
-                    <span class="discount-badge">${skin.discount}</span>
-                </div>
-                <div class="skin-img-wrapper">
-                    <img src="${skin.img}" alt="${skin.name}" onerror="this.src='https://placehold.co/200x120/1A2130/8B95A7?text=CS2+Skin'">
-                </div>
-                <div>
-                    <div class="skin-weapon">${skin.weapon}</div>
-                    <div class="skin-name" title="${skin.name}">${skin.name}</div>
-                    
-                    <div class="float-bar-container">
-                        <div class="float-text">
-                            <span>Float</span>
-                            <span>${skin.float}</span>
-                        </div>
-                        <div class="float-bar">
-                            <div class="float-pointer" style="left: ${floatPercent}%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="card-bottom">
-                        <div class="skin-price">${priceFormatted}</div>
-                        <button class="btn-buy" onclick="addToCart(${skin.id})">${dict.btn_buy}</button>
-                    </div>
-                </div>
-            </div>
-        `;
-        grid.innerHTML += card;
-    });
+    grid.innerHTML = data.map(skin => createSkinCardHTML(skin, {
+        mode: 'buy',
+        btnText: dict.btn_buy
+    })).join('');
 }
 
 function addToCart(skinId) {
@@ -713,7 +1127,13 @@ function checkoutCart() {
         return;
     }
 
-    const boughtCount = cart.length;
+    const boughtItems = cart.map(item => ({
+        weapon: item.weapon,
+        name: item.name,
+        wear: item.wear,
+        priceUAH: item.priceUAH
+    }));
+    const boughtCount = boughtItems.length;
     balanceUAH -= totalUAH;
     userState.boughtCount += boughtCount;
     userState.boughtSumUAH += totalUAH;
@@ -728,7 +1148,8 @@ function checkoutCart() {
         titleEn: `Skins purchase (${boughtCount} pcs)`,
         date: dateStr,
         amountUAH: totalUAH,
-        isPlus: false
+        isPlus: false,
+        items: boughtItems
     });
 
     updateBalanceDisplay();
@@ -853,6 +1274,11 @@ function processDeposit() {
     closeDepositModal();
     showToast(`${dict.balance_topped} ${formatMoney(addedUAH, true)}`, "success");
 }
+
+document.getElementById('sellCardInput').addEventListener('input', function (e) {
+    const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 16);
+    e.target.value = digitsOnly.replace(/(\d{4})(?=\d)/g, '$1 ');
+});
 
 updateBalanceDisplay();
 updateUserUI();
