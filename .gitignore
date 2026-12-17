@@ -1,4 +1,5 @@
 backend/.venv/
+backend/.env/
 venv/
 .venv/
 __pycache__/
