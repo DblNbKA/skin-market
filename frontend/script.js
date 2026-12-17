@@ -1,204 +1,28 @@
-const skinsData = [
-    {
-        id: 1,
-        weapon: "AK-47",
-        name: "Asiimov",
-        wear: "FT",
-        float: 0.2145,
-        priceUAH: 1550,
-        discount: "-18%",
-        rarity: "rarity-covert",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsZGHyd4_Bd1RvNQ7T_FDrw-_ng5Pu75iY1zI97bhLsvQz"
-    },
-    {
-        id: 2,
-        weapon: "AWP",
-        name: "Neo-Noir",
-        wear: "FN",
-        float: 0.0412,
-        priceUAH: 1890,
-        discount: "-22%",
-        rarity: "rarity-covert",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJF-dKxmomZqPv9NLPF2DoAvJBy2rrH9NSh2wDi_RVkZm-hI9fAdwQ6Z1qB-FG-x-fng5Pu75iY17W38_6R"
-    },
-    {
-        id: 3,
-        weapon: "Karambit",
-        name: "Fade",
-        wear: "FN",
-        float: 0.0108,
-        priceUAH: 84500,
-        discount: "-12%",
-        rarity: "rarity-contraband",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf2PLacDBA5ciJlY20k_jkI7fUhFRB4MRij7r--YXygED6_RBpZ2H7I4OXcwE3Y1yG-1K6wO-6g5O8vZ-az3J9-n51-L6-h4k"
-    },
-    {
-        id: 4,
-        weapon: "M4A1-S",
-        name: "Printstream",
-        wear: "MW",
-        float: 0.0981,
-        priceUAH: 6700,
-        discount: "-15%",
-        rarity: "rarity-covert",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alDLbUlWNQ5sV1g_zMyoD0mlOx5UVrN2H6d4eQdgJsaF_W_gW9x-bmgp646p_Lm3JhuXMn4X_D30vgtE6vG64"
-    },
-    {
-        id: 5,
-        weapon: "Desert Eagle",
-        name: "Blaze",
-        wear: "FN",
-        float: 0.0089,
-        priceUAH: 28400,
-        discount: "-9%",
-        rarity: "rarity-restricted",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PLZTjlH7du6kb-HnvD8J_XVkjoFuMYiiLqUrNTwjQ"
-    },
-    {
-        id: 6,
-        weapon: "USP-S",
-        name: "Kill Confirmed",
-        wear: "FT",
-        float: 0.2890,
-        priceUAH: 2450,
-        discount: "-25%",
-        rarity: "rarity-covert",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWdY781lxOrH9tyl2wfk_EVrYmz1cY-VcwFsM1CEq1K9k-vth5G4vZ7Ky3M1vSMl4XfD30vg23V_7-c"
-    },
-    {
-        id: 7,
-        weapon: "Glock-18",
-        name: "Water Elemental",
-        wear: "MW",
-        float: 0.1120,
-        priceUAH: 410,
-        discount: "-30%",
-        rarity: "rarity-classified",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0Ob3djFN79fnzL-cluX5MrfUmm5D8dB-j_r--YXygED6qRBrMjygIteceg9rZAnRqFTvl-vngcK_tJ_IznJn7HQg4CzD30vgeR7J8u8"
-    },
-    {
-        id: 8,
-        weapon: "AWP",
-        name: "Asiimov",
-        wear: "FT",
-        float: 0.2510,
-        priceUAH: 5100,
-        discount: "-14%",
-        rarity: "rarity-covert",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJF-dKxmomZqPv9NLPF2DoAvJBy2rrH9NSh2wDi_RVkZm-hI9fAdwQ6Z1qB-FG-x-fng5Pu75iY17W38_6R"
-    }
+let skinsData = [
+    { id: 1, weapon: "AK-47", name: "Asiimov", wear: "FT", float: 0.2145, priceUAH: 1550, discount: "-18%", rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsZGHyd4_Bd1RvNQ7T_FDrw-_ng5Pu75iY1zI97bhLsvQz" },
+    { id: 2, weapon: "AWP", name: "Neo-Noir", wear: "FN", float: 0.0412, priceUAH: 1890, discount: "-22%", rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJF-dKxmomZqPv9NLPF2DoAvJBy2rrH9NSh2wDi_RVkZm-hI9fAdwQ6Z1qB-FG-x-fng5Pu75iY17W38_6R" },
+    { id: 3, weapon: "Karambit", name: "Fade", wear: "FN", float: 0.0108, priceUAH: 84500, discount: "-12%", rarity: "rarity-contraband", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf2PLacDBA5ciJlY20k_jkI7fUhFRB4MRij7r--YXygED6_RBpZ2H7I4OXcwE3Y1yG-1K6wO-6g5O8vZ-az3J9-n51-L6-h4k" },
+    { id: 4, weapon: "M4A1-S", name: "Printstream", wear: "MW", float: 0.0981, priceUAH: 6700, discount: "-15%", rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alDLbUlWNQ5sV1g_zMyoD0mlOx5UVrN2H6d4eQdgJsaF_W_gW9x-bmgp646p_Lm3JhuXMn4X_D30vgtE6vG64" },
+    { id: 5, weapon: "Desert Eagle", name: "Blaze", wear: "FN", float: 0.0089, priceUAH: 28400, discount: "-9%", rarity: "rarity-restricted", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PLZTjlH7du6kb-HnvD8J_XVkjoFuMYiiLqUrNTwjQ" },
+    { id: 6, weapon: "USP-S", name: "Kill Confirmed", wear: "FT", float: 0.2890, priceUAH: 2450, discount: "-25%", rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWdY781lxOrH9tyl2wfk_EVrYmz1cY-VcwFsM1CEq1K9k-vth5G4vZ7Ky3M1vSMl4XfD30vg23V_7-c" },
+    { id: 7, weapon: "Glock-18", name: "Water Elemental", wear: "MW", float: 0.1120, priceUAH: 410, discount: "-30%", rarity: "rarity-classified", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0Ob3djFN79fnzL-cluX5MrfUmm5D8dB-j_r--YXygED6qRBrMjygIteceg9rZAnRqFTvl-vngcK_tJ_IznJn7HQg4CzD30vgeR7J8u8" },
+    { id: 8, weapon: "AWP", name: "Asiimov", wear: "FT", float: 0.2510, priceUAH: 5100, discount: "-14%", rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJF-dKxmomZqPv9NLPF2DoAvJBy2rrH9NSh2wDi_RVkZm-hI9fAdwQ6Z1qB-FG-x-fng5Pu75iY17W38_6R" }
 ];
 
 let userInventory = [
-    {
-        invId: 501,
-        weapon: "AK-47",
-        name: "Redline",
-        wear: "FT",
-        float: 0.1840,
-        priceUAH: 950,
-        rarity: "rarity-classified",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsZGHyd4_Bd1RvNQ7T_FDrw-_ng5Pu75iY1zI97bhLsvQz"
-    },
-    {
-        invId: 502,
-        weapon: "M4A4",
-        name: "The Emperor",
-        wear: "MW",
-        float: 0.0892,
-        priceUAH: 2150,
-        rarity: "rarity-covert",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alDLbUlWNQ5sV1g_zMyoD0mlOx5UVrN2H6d4eQdgJsaF_W_gW9x-bmgp646p_Lm3JhuXMn4X_D30vgtE6vG64"
-    },
-    {
-        invId: 503,
-        weapon: "AWP",
-        name: "Hyper Beast",
-        wear: "FT",
-        float: 0.2410,
-        priceUAH: 1420,
-        rarity: "rarity-covert",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJF-dKxmomZqPv9NLPF2DoAvJBy2rrH9NSh2wDi_RVkZm-hI9fAdwQ6Z1qB-FG-x-fng5Pu75iY17W38_6R"
-    },
-    {
-        invId: 504,
-        weapon: "USP-S",
-        name: "Cortex",
-        wear: "FN",
-        float: 0.0321,
-        priceUAH: 480,
-        rarity: "rarity-classified",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWdY781lxOrH9tyl2wfk_EVrYmz1cY-VcwFsM1CEq1K9k-vth5G4vZ7Ky3M1vSMl4XfD30vg23V_7-c"
-    },
-    {
-        invId: 505,
-        weapon: "Desert Eagle",
-        name: "Printstream",
-        wear: "MW",
-        float: 0.1105,
-        priceUAH: 2680,
-        rarity: "rarity-covert",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PLZTjlH7du6kb-HnvD8J_XVkjoFuMYiiLqUrNTwjQ"
-    },
-    {
-        invId: 506,
-        weapon: "Glock-18",
-        name: "Vogue",
-        wear: "FN",
-        float: 0.0214,
-        priceUAH: 390,
-        rarity: "rarity-classified",
-        img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0Ob3djFN79fnzL-cluX5MrfUmm5D8dB-j_r--YXygED6qRBrMjygIteceg9rZAnRqFTvl-vngcK_tJ_IznJn7HQg4CzD30vgeR7J8u8"
-    }
+    { invId: 501, weapon: "AK-47", name: "Redline", wear: "FT", float: 0.1840, priceUAH: 950, rarity: "rarity-classified", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsZGHyd4_Bd1RvNQ7T_FDrw-_ng5Pu75iY1zI97bhLsvQz" },
+    { invId: 502, weapon: "M4A4", name: "The Emperor", wear: "MW", float: 0.0892, priceUAH: 2150, rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alDLbUlWNQ5sV1g_zMyoD0mlOx5UVrN2H6d4eQdgJsaF_W_gW9x-bmgp646p_Lm3JhuXMn4X_D30vgtE6vG64" },
+    { invId: 503, weapon: "AWP", name: "Hyper Beast", wear: "FT", float: 0.2410, priceUAH: 1420, rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJF-dKxmomZqPv9NLPF2DoAvJBy2rrH9NSh2wDi_RVkZm-hI9fAdwQ6Z1qB-FG-x-fng5Pu75iY17W38_6R" },
+    { invId: 504, weapon: "USP-S", name: "Cortex", wear: "FN", float: 0.0321, priceUAH: 480, rarity: "rarity-classified", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWdY781lxOrH9tyl2wfk_EVrYmz1cY-VcwFsM1CEq1K9k-vth5G4vZ7Ky3M1vSMl4XfD30vg23V_7-c" },
+    { invId: 505, weapon: "Desert Eagle", name: "Printstream", wear: "MW", float: 0.1105, priceUAH: 2680, rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PLZTjlH7du6kb-HnvD8J_XVkjoFuMYiiLqUrNTwjQ" },
+    { invId: 506, weapon: "Glock-18", name: "Vogue", wear: "FN", float: 0.0214, priceUAH: 390, rarity: "rarity-classified", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0Ob3djFN79fnzL-cluX5MrfUmm5D8dB-j_r--YXygED6qRBrMjygIteceg9rZAnRqFTvl-vngcK_tJ_IznJn7HQg4CzD30vgeR7J8u8" }
 ];
 
 let transactionsData = [
-    {
-        id: 101,
-        type: "deposit",
-        titleUk: "Поповнення (Monobank)",
-        titleRu: "Пополнение (Monobank)",
-        titleEn: "Deposit (Monobank)",
-        date: "11.12.2026, 09:42",
-        amountUAH: 5000,
-        isPlus: true
-    },
-    {
-        id: 102,
-        type: "buy",
-        titleUk: "Купівля скінів (1 шт.)",
-        titleRu: "Покупка скинов (1 шт.)",
-        titleEn: "Skins purchase (1 pcs)",
-        date: "10.12.2026, 18:15",
-        amountUAH: 1250,
-        isPlus: false,
-        items: [
-            { weapon: "AK-47", name: "Redline", wear: "FT", priceUAH: 1250 }
-        ]
-    },
-    {
-        id: 103,
-        type: "sell",
-        titleUk: "Продаж скінів на баланс (1 шт.)",
-        titleRu: "Продажа скинов на баланс (1 шт.)",
-        titleEn: "Skins sold to balance (1 pcs)",
-        date: "08.12.2026, 14:20",
-        amountUAH: 980,
-        isPlus: true,
-        items: [
-            { weapon: "AWP", name: "Atheris", wear: "MW", priceUAH: 980 }
-        ]
-    },
-    {
-        id: 104,
-        type: "ref",
-        titleUk: "Реферальний бонус",
-        titleRu: "Реферальный бонус",
-        titleEn: "Referral bonus",
-        date: "05.12.2026, 21:05",
-        amountUAH: 470,
-        isPlus: true
-    }
+    { id: 101, type: "deposit", titleUk: "Поповнення (Monobank)", titleRu: "Пополнение (Monobank)", titleEn: "Deposit (Monobank)", date: "11.12.2026, 09:42", amountUAH: 5000, isPlus: true },
+    { id: 102, type: "buy", titleUk: "Купівля скінів (1 шт.)", titleRu: "Покупка скинов (1 шт.)", titleEn: "Skins purchase (1 pcs)", date: "10.12.2026, 18:15", amountUAH: 1250, isPlus: false, items: [{ weapon: "AK-47", name: "Redline", wear: "FT", priceUAH: 1250 }] },
+    { id: 103, type: "sell", titleUk: "Продаж скінів на баланс (1 шт.)", titleRu: "Продажа скинов на баланс (1 шт.)", titleEn: "Skins sold to balance (1 pcs)", date: "08.12.2026, 14:20", amountUAH: 980, isPlus: true, items: [{ weapon: "AWP", name: "Atheris", wear: "MW", priceUAH: 980 }] },
+    { id: 104, type: "ref", titleUk: "Реферальний бонус", titleRu: "Реферальный бонус", titleEn: "Referral bonus", date: "05.12.2026, 21:05", amountUAH: 470, isPlus: true }
 ];
 
 const translations = {
@@ -294,12 +118,30 @@ const translations = {
         sell_bonus_label: "Бонус за поповнення (+15%):",
         btn_sell_now: "Продати скіни миттєво",
         select_skins_first: "Оберіть хоча б один скін для продажу!",
-        enter_card_first: "Введіть номер банківської картки!",
+        enter_card_first: "Введіть повний номер банківської картки (16 цифр)!",
         sell_success_balance: "Скіни продано! На баланс зараховано",
         sell_success_card: "Скіни продано! Виплату на картку відправлено:",
         inventory_empty: "У вашому інвентарі немає доступних скінів",
         inventory_refreshed: "Інвентар Steam оновлено",
-        coming_soon: "Розділ у розробці"
+        coming_soon: "Розділ у розробці",
+        trade_you_offer: "Ви віддаєте",
+        trade_you_receive: "Ви отримуєте",
+        trade_items_short: "предм.",
+        trade_select_prompt: "Оберіть скіни для обміну",
+        trade_need_pay: "Доплата з балансу:",
+        trade_get_change: "Решта на баланс:",
+        trade_equal: "Рівноцінний обмін",
+        btn_trade_now: "⇄ Обміняти скіни",
+        btn_reset: "Скинути",
+        trade_your_inv: "Ваш інвентар",
+        trade_site_inv: "Інвентар FOX-SKINS",
+        trade_user_search: "🔍 Пошук у вашому інвентарі...",
+        trade_site_search: "🔍 Пошук скінів бота...",
+        trade_success: "Обмін успішно виконано! Предмети відправлено в Steam.",
+        trade_not_enough_balance: "Недостатньо коштів на балансі для доплати!",
+        trade_empty_site: "Скінів не знайдено",
+        tx_gave: "Віддали:",
+        tx_received: "Отримали:"
     },
     ru: {
         nav_buy: "Купить скины",
@@ -393,12 +235,30 @@ const translations = {
         sell_bonus_label: "Бонус за пополнение (+15%):",
         btn_sell_now: "Продать скины мгновенно",
         select_skins_first: "Выберите хотя бы один скин для продажи!",
-        enter_card_first: "Введите номер банковской карты!",
+        enter_card_first: "Введите полный номер банковской карты (16 цифр)!",
         sell_success_balance: "Скины проданы! На баланс зачислено",
         sell_success_card: "Скины проданы! Выплата на карту отправлена:",
         inventory_empty: "В вашем инвентаре нет доступных скинов",
         inventory_refreshed: "Инвентарь Steam обновлён",
-        coming_soon: "Раздел в разработке"
+        coming_soon: "Раздел в разработке",
+        trade_you_offer: "Вы отдаёте",
+        trade_you_receive: "Вы получаете",
+        trade_items_short: "предм.",
+        trade_select_prompt: "Выберите скины для обмена",
+        trade_need_pay: "Доплата с баланса:",
+        trade_get_change: "Сдача на баланс:",
+        trade_equal: "Равноценный обмен",
+        btn_trade_now: "⇄ Обменять скины",
+        btn_reset: "Сбросить",
+        trade_your_inv: "Ваш инвентарь",
+        trade_site_inv: "Инвентарь FOX-SKINS",
+        trade_user_search: "🔍 Поиск в вашем инвентаре...",
+        trade_site_search: "🔍 Поиск скинов бота...",
+        trade_success: "Обмен успешно выполнен! Предметы отправлены в Steam.",
+        trade_not_enough_balance: "Недостаточно средств на балансе для доплаты!",
+        trade_empty_site: "Скины не найдены",
+        tx_gave: "Отдали:",
+        tx_received: "Получили:"
     },
     en: {
         nav_buy: "Buy Skins",
@@ -492,12 +352,30 @@ const translations = {
         sell_bonus_label: "Deposit bonus (+15%):",
         btn_sell_now: "Sell Skins Instantly",
         select_skins_first: "Select at least one skin to sell!",
-        enter_card_first: "Enter your bank card number!",
+        enter_card_first: "Enter a full 16-digit bank card number!",
         sell_success_balance: "Skins sold! Credited to balance:",
         sell_success_card: "Skins sold! Payout sent to card:",
         inventory_empty: "No available skins in your inventory",
         inventory_refreshed: "Steam inventory refreshed",
-        coming_soon: "Section in development"
+        coming_soon: "Section in development",
+        trade_you_offer: "You offer",
+        trade_you_receive: "You receive",
+        trade_items_short: "items",
+        trade_select_prompt: "Select skins to trade",
+        trade_need_pay: "Balance needed:",
+        trade_get_change: "Added to balance:",
+        trade_equal: "Even trade",
+        btn_trade_now: "⇄ Trade Skins",
+        btn_reset: "Reset",
+        trade_your_inv: "Your Inventory",
+        trade_site_inv: "FOX-SKINS Inventory",
+        trade_user_search: "🔍 Search your inventory...",
+        trade_site_search: "🔍 Search bot skins...",
+        trade_success: "Trade completed! Items sent to Steam.",
+        trade_not_enough_balance: "Insufficient balance to cover the difference!",
+        trade_empty_site: "No skins found",
+        tx_gave: "Given:",
+        tx_received: "Received:"
     }
 };
 
@@ -507,16 +385,38 @@ const currencyConfig = {
     EUR: { symbol: "€", rate: 0.022, presets: [10, 25, 50, 100], defaultDeposit: 25 }
 };
 
+const filterConfig = {
+    buy: {
+        searchId: 'searchInput',
+        fromId: 'priceFrom',
+        toId: 'priceTo',
+        wearClass: '.buy-wear-filter',
+        typeClass: '.buy-type-filter',
+        sortId: 'sortSelect'
+    },
+    trade: {
+        searchId: 'tradeSiteSearch',
+        fromId: 'tradePriceFrom',
+        toId: 'tradePriceTo',
+        wearClass: '.trade-wear-filter',
+        typeClass: '.trade-type-filter',
+        sortId: 'tradeSiteSort'
+    }
+};
+
 let currentLang = "uk";
 let currentCurrency = "UAH";
 let balanceUAH = 6200;
 let currentBonusPercent = 0.05;
+let currentDepositMethod = "card";
 let currentSkinsList = [...skinsData];
+let currentInventoryList = [...userInventory];
 let cart = [];
 
 let selectedInventoryIds = new Set();
 let sellPayoutType = "balance";
-let currentInventoryList = [...userInventory];
+let tradeOfferIds = new Set();
+let tradeReceiveIds = new Set();
 
 let userState = {
     isLoggedIn: false,
@@ -530,25 +430,128 @@ let userState = {
     refEarnedUAH: 1480
 };
 
+const $ = (id) => document.getElementById(id);
+const showModal = (id, open) => $(id)?.classList.toggle('open', open);
+const setActiveElement = (selector, activeEl) => {
+    document.querySelectorAll(selector).forEach(el => el.classList.remove('active'));
+    activeEl?.classList.add('active');
+};
+const toggleSetItem = (set, id, onUpdate) => {
+    set.has(id) ? set.delete(id) : set.add(id);
+    onUpdate();
+};
+const formatDateTime = () => {
+    const now = new Date();
+    return `${now.toLocaleDateString('uk-UA')}, ${now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })}`;
+};
+const addTransaction = (tx) => transactionsData.unshift({ id: Date.now(), date: formatDateTime(), ...tx });
+
+function requireAuth(closeModalId = null) {
+    if (userState.isLoggedIn) return true;
+    if (closeModalId) showModal(closeModalId, false);
+    openProfileSection('auth');
+    showToast(translations[currentLang].auth_required, "info");
+    return false;
+}
+
+function getWeaponType(weapon) {
+    const w = weapon.toLowerCase();
+    if (['karambit', 'butterfly', 'm9 bayonet', 'bayonet', 'flip knife', 'gut knife', 'talon'].some(k => w.includes(k))) return 'knife';
+    if (w.includes('gloves') || w.includes('wraps')) return 'gloves';
+    if (['awp', 'ssg 08', 'scar-20', 'g3sg1'].some(k => w.includes(k))) return 'sniper';
+    if (['usp-s', 'glock-18', 'desert eagle', 'p250', 'five-seven', 'tec-9', 'cz75', 'p2000', 'r8'].some(k => w.includes(k))) return 'pistol';
+    return 'rifle';
+}
+
+function getFilteredSkins(list, config) {
+    const query = ($(config.searchId)?.value || '').toLowerCase();
+    const rate = currencyConfig[currentCurrency].rate;
+    const fromVal = config.fromId ? $(config.fromId)?.value : '';
+    const toVal = config.toId ? $(config.toId)?.value : '';
+    const minPrice = fromVal !== '' ? Number(fromVal) / rate : 0;
+    const maxPrice = toVal !== '' ? Number(toVal) / rate : Infinity;
+
+    const selectedWears = config.wearClass ? [...document.querySelectorAll(`${config.wearClass}:checked`)].map(cb => cb.value) : [];
+    const selectedTypes = config.typeClass ? [...document.querySelectorAll(`${config.typeClass}:checked`)].map(cb => cb.value) : [];
+
+    const filtered = list.filter(item => {
+        const matchesSearch = item.name.toLowerCase().includes(query) || item.weapon.toLowerCase().includes(query);
+        const matchesPrice = item.priceUAH >= minPrice && item.priceUAH <= maxPrice;
+        const matchesWear = !selectedWears.length || selectedWears.includes(item.wear);
+        const matchesType = !selectedTypes.length || selectedTypes.includes(getWeaponType(item.weapon));
+        return matchesSearch && matchesPrice && matchesWear && matchesType;
+    });
+
+    const sortType = config.sortId ? $(config.sortId)?.value : 'popular';
+    if (sortType === 'price-asc') filtered.sort((a, b) => a.priceUAH - b.priceUAH);
+    else if (sortType === 'price-desc') filtered.sort((a, b) => b.priceUAH - a.priceUAH);
+
+    return filtered;
+}
+
+function resetFilters(config, onUpdate) {
+    if (config.fromId && $(config.fromId)) $(config.fromId).value = '';
+    if (config.toId && $(config.toId)) $(config.toId).value = '';
+    if (config.searchId && $(config.searchId)) $(config.searchId).value = '';
+    document.querySelectorAll(`${config.wearClass}, ${config.typeClass}`).forEach(cb => cb.checked = false);
+    onUpdate();
+}
+
+const resetBuyFilters = () => resetFilters(filterConfig.buy, filterSkins);
+const resetTradeFilters = () => resetFilters(filterConfig.trade, renderTradePage);
+
+function transferSkins(offeredItems = [], receivedItems = []) {
+    const offeredIds = new Set(offeredItems.map(i => i.invId));
+    const receivedIds = new Set(receivedItems.map(i => i.id));
+
+    userInventory = userInventory.filter(item => !offeredIds.has(item.invId));
+    skinsData = skinsData.filter(skin => !receivedIds.has(skin.id));
+
+    receivedItems.forEach((skin, idx) => {
+        userInventory.unshift({
+            invId: Date.now() + idx,
+            weapon: skin.weapon,
+            name: skin.name,
+            wear: skin.wear,
+            float: skin.float,
+            priceUAH: Math.round(skin.priceUAH * 0.9),
+            rarity: skin.rarity,
+            img: skin.img
+        });
+    });
+
+    offeredItems.forEach((item, idx) => {
+        skinsData.push({
+            id: Date.now() + 1000 + idx,
+            weapon: item.weapon,
+            name: item.name,
+            wear: item.wear,
+            float: item.float,
+            priceUAH: item.priceUAH,
+            discount: "-5%",
+            rarity: item.rarity,
+            img: item.img
+        });
+    });
+
+    currentInventoryList = [...userInventory];
+    currentSkinsList = [...skinsData];
+}
+
 function switchPage(page) {
-    const buyPage = document.getElementById('buyPage');
-    const sellPage = document.getElementById('sellPage');
-    const navBuy = document.getElementById('navBuy');
-    const navSell = document.getElementById('navSell');
+    const pages = { buy: ['buyPage', 'navBuy', 'grid'], sell: ['sellPage', 'navSell', 'grid'], trade: ['tradePage', 'navTrade', 'flex'] };
+    Object.entries(pages).forEach(([key, [pageId, navId, display]]) => {
+        $(pageId).style.display = key === page ? display : 'none';
+        $(navId).classList.toggle('active', key === page);
+    });
 
     if (page === 'sell') {
-        buyPage.style.display = 'none';
-        sellPage.style.display = 'grid';
-        navBuy.classList.remove('active');
-        navSell.classList.add('active');
         renderInventory(currentInventoryList);
         updateSellSummary();
+    } else if (page === 'trade') {
+        renderTradePage();
     } else {
-        sellPage.style.display = 'none';
-        buyPage.style.display = 'grid';
-        navSell.classList.remove('active');
-        navBuy.classList.add('active');
-        renderSkins(currentSkinsList);
+        filterSkins();
     }
 }
 
@@ -559,12 +562,11 @@ function goToSellWithSkins() {
 }
 
 function showToast(message, type = "success") {
-    const container = document.getElementById('toastContainer');
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
     const icon = type === "error" ? "❌" : (type === "info" ? "ℹ️" : "✅");
     toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
-    container.appendChild(toast);
+    $('toastContainer').appendChild(toast);
 
     setTimeout(() => {
         toast.style.animation = "toastOut 0.25s ease-in forwards";
@@ -573,52 +575,30 @@ function showToast(message, type = "success") {
 }
 
 function applyFiltersToast() {
+    filterSkins();
     showToast(translations[currentLang].filters_applied, "info");
 }
 
 function formatMoney(amountInUAH, showDecimals = false) {
     const cfg = currencyConfig[currentCurrency];
-    const converted = amountInUAH * cfg.rate;
-    const formatted = converted.toLocaleString('uk-UA', {
-        minimumFractionDigits: showDecimals ? 2 : (currentCurrency === 'UAH' ? 0 : 2),
-        maximumFractionDigits: showDecimals ? 2 : (currentCurrency === 'UAH' ? 0 : 2)
-    });
+    const decimals = showDecimals ? 2 : (currentCurrency === 'UAH' ? 0 : 2);
+    const formatted = (amountInUAH * cfg.rate).toLocaleString('uk-UA', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     return currentCurrency === 'UAH' ? `${formatted} ${cfg.symbol}` : `${cfg.symbol}${formatted}`;
 }
 
-function updateBalanceDisplay() {
-    document.getElementById('userBalance').innerText = formatMoney(balanceUAH, true);
-}
+const updateBalanceDisplay = () => $('userBalance').innerText = formatMoney(balanceUAH, true);
 
-function createSkinCardHTML(item, options = {}) {
-    const {
-        mode = 'buy',
-        isSelected = false,
-        btnText = '',
-        onClickAttr = ''
-    } = options;
-
-    const floatPercent = Math.min(item.float * 100, 100);
-    const priceFormatted = formatMoney(item.priceUAH, false);
-
+function createSkinCardHTML(item, { mode = 'buy', isSelected = false, btnText = '', onClickAttr = '' } = {}) {
+    const selectedClasses = { sell: 'selected-for-sell', 'trade-user': 'selected-for-trade', 'trade-site': 'selected-site-trade' };
+    const cardClass = `skin-card ${isSelected ? (selectedClasses[mode] || '') : ''}`.trim();
     const topRightBadge = mode === 'buy'
         ? `<span class="discount-badge">${item.discount}</span>`
         : `<span class="select-check-badge">${isSelected ? '✓' : ''}</span>`;
 
-    const buyButton = mode === 'buy'
-        ? `<button class="btn-buy" onclick="addToCart(${item.id})">${btnText}</button>`
-        : '';
-
-    const cardClass = isSelected ? 'skin-card selected-for-sell' : 'skin-card';
-    const cardClick = mode === 'sell' ? `onclick="${onClickAttr}" style="cursor: pointer;"` : '';
-
     return `
-        <div class="${cardClass}" ${cardClick}>
+        <div class="${cardClass}" ${mode === 'buy' ? '' : `onclick="${onClickAttr}" style="cursor: pointer;"`}>
             <div class="rarity-bar ${item.rarity}"></div>
-            <div class="card-top">
-                <span>${item.wear}</span>
-                ${topRightBadge}
-            </div>
+            <div class="card-top"><span>${item.wear}</span>${topRightBadge}</div>
             <div class="skin-img-wrapper">
                 <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/200x120/1A2130/8B95A7?text=CS2+Skin'">
             </div>
@@ -626,17 +606,12 @@ function createSkinCardHTML(item, options = {}) {
                 <div class="skin-weapon">${item.weapon}</div>
                 <div class="skin-name" title="${item.name}">${item.name}</div>
                 <div class="float-bar-container">
-                    <div class="float-text">
-                        <span>Float</span>
-                        <span>${item.float}</span>
-                    </div>
-                    <div class="float-bar">
-                        <div class="float-pointer" style="left: ${floatPercent}%;"></div>
-                    </div>
+                    <div class="float-text"><span>Float</span><span>${item.float}</span></div>
+                    <div class="float-bar"><div class="float-pointer" style="left: ${Math.min(item.float * 100, 100)}%;"></div></div>
                 </div>
                 <div class="card-bottom">
-                    <div class="skin-price">${priceFormatted}</div>
-                    ${buyButton}
+                    <div class="skin-price">${formatMoney(item.priceUAH, false)}</div>
+                    ${mode === 'buy' ? `<button class="btn-buy" onclick="addToCart(${item.id})">${btnText}</button>` : ''}
                 </div>
             </div>
         </div>
@@ -644,48 +619,26 @@ function createSkinCardHTML(item, options = {}) {
 }
 
 function renderInventory(data) {
-    const grid = document.getElementById('inventoryGrid');
-    const dict = translations[currentLang];
-    document.getElementById('inventoryCountBadge').innerText = userInventory.length;
-
-    if (data.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-secondary);">${dict.inventory_empty}</div>`;
-        return;
-    }
-
-    grid.innerHTML = data.map(item => createSkinCardHTML(item, {
-        mode: 'sell',
-        isSelected: selectedInventoryIds.has(item.invId),
-        onClickAttr: `toggleInventoryItem(${item.invId})`
-    })).join('');
+    $('inventoryCountBadge').innerText = userInventory.length;
+    $('inventoryGrid').innerHTML = data.length
+        ? data.map(item => createSkinCardHTML(item, { mode: 'sell', isSelected: selectedInventoryIds.has(item.invId), onClickAttr: `toggleInventoryItem(${item.invId})` })).join('')
+        : `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-secondary);">${translations[currentLang].inventory_empty}</div>`;
 }
 
-function toggleInventoryItem(invId) {
-    if (selectedInventoryIds.has(invId)) {
-        selectedInventoryIds.delete(invId);
-    } else {
-        selectedInventoryIds.add(invId);
-    }
+const toggleInventoryItem = (invId) => toggleSetItem(selectedInventoryIds, invId, () => {
     renderInventory(currentInventoryList);
     updateSellSummary();
-}
+});
 
 function selectAllInventory() {
-    if (selectedInventoryIds.size === currentInventoryList.length) {
-        selectedInventoryIds.clear();
-    } else {
-        currentInventoryList.forEach(item => selectedInventoryIds.add(item.invId));
-    }
+    if (selectedInventoryIds.size === currentInventoryList.length) selectedInventoryIds.clear();
+    else currentInventoryList.forEach(item => selectedInventoryIds.add(item.invId));
     renderInventory(currentInventoryList);
     updateSellSummary();
 }
 
 function filterInventory() {
-    const query = document.getElementById('sellSearchInput').value.toLowerCase();
-    currentInventoryList = userInventory.filter(item =>
-        item.name.toLowerCase().includes(query) ||
-        item.weapon.toLowerCase().includes(query)
-    );
+    currentInventoryList = getFilteredSkins(userInventory, { searchId: 'sellSearchInput' });
     renderInventory(currentInventoryList);
 }
 
@@ -696,260 +649,289 @@ function refreshInventory() {
 }
 
 function selectPayoutMethod(tabEl, type) {
-    document.querySelectorAll('.payout-tab').forEach(t => t.classList.remove('active'));
-    if (tabEl) tabEl.classList.add('active');
+    setActiveElement('.payout-tab', tabEl);
     sellPayoutType = type;
-
-    document.getElementById('sellCardGroup').style.display = type === 'card' ? 'block' : 'none';
-    document.getElementById('sellBonusLine').style.display = type === 'balance' ? 'flex' : 'none';
+    $('sellCardGroup').style.display = type === 'card' ? 'block' : 'none';
+    $('sellBonusLine').style.display = type === 'balance' ? 'flex' : 'none';
     updateSellSummary();
 }
 
 function updateSellSummary() {
     const selectedItems = userInventory.filter(item => selectedInventoryIds.has(item.invId));
-    const listContainer = document.getElementById('selectedSellList');
-    document.getElementById('selectedSellCount').innerText = selectedItems.length;
-    listContainer.innerHTML = '';
-
-    let baseUAH = 0;
-
-    selectedItems.forEach(item => {
-        baseUAH += item.priceUAH;
-        listContainer.innerHTML += `
-            <div class="selected-mini-item">
-                <span>${item.weapon} | ${item.name} (${item.wear})</span>
-                <span class="selected-mini-price">${formatMoney(item.priceUAH, false)}</span>
-            </div>
-        `;
-    });
-
+    const baseUAH = selectedItems.reduce((sum, item) => sum + item.priceUAH, 0);
     const bonusUAH = sellPayoutType === 'balance' ? Math.round(baseUAH * 0.15) : 0;
-    const finalUAH = baseUAH + bonusUAH;
 
-    document.getElementById('sellBaseTotal').innerText = formatMoney(baseUAH, false);
-    document.getElementById('sellBonusTotal').innerText = `+${formatMoney(bonusUAH, false)}`;
-    document.getElementById('sellFinalTotal').innerText = formatMoney(finalUAH, false);
+    $('selectedSellCount').innerText = selectedItems.length;
+    $('selectedSellList').innerHTML = selectedItems.map(item => `
+        <div class="selected-mini-item">
+            <span>${item.weapon} | ${item.name} (${item.wear})</span>
+            <span class="selected-mini-price">${formatMoney(item.priceUAH, false)}</span>
+        </div>
+    `).join('');
+
+    $('sellBaseTotal').innerText = formatMoney(baseUAH, false);
+    $('sellBonusTotal').innerText = `+${formatMoney(bonusUAH, false)}`;
+    $('sellFinalTotal').innerText = formatMoney(baseUAH + bonusUAH, false);
 }
 
 function confirmSellSkins() {
     const dict = translations[currentLang];
-
-    if (!userState.isLoggedIn) {
-        openProfileSection('auth');
-        showToast(dict.auth_required, "info");
-        return;
-    }
-
-    if (selectedInventoryIds.size === 0) {
-        showToast(dict.select_skins_first, "error");
-        return;
-    }
-
-    if (sellPayoutType === 'card') {
-        const cardDigits = document.getElementById('sellCardInput').value.replace(/\D/g, '');
-        if (cardDigits.length !== 16) {
-            showToast(dict.enter_card_first, "error");
-            return;
-        }
+    if (!requireAuth()) return;
+    if (!selectedInventoryIds.size) return showToast(dict.select_skins_first, "error");
+    if (sellPayoutType === 'card' && $('sellCardInput').value.replace(/\D/g, '').length !== 16) {
+        return showToast(dict.enter_card_first, "error");
     }
 
     const soldItems = userInventory.filter(item => selectedInventoryIds.has(item.invId));
     const baseUAH = soldItems.reduce((sum, item) => sum + item.priceUAH, 0);
-    const bonusUAH = sellPayoutType === 'balance' ? Math.round(baseUAH * 0.15) : 0;
-    const finalUAH = baseUAH + bonusUAH;
+    const isCard = sellPayoutType === 'card';
+    const finalUAH = baseUAH + (isCard ? 0 : Math.round(baseUAH * 0.15));
 
     userState.soldCount += soldItems.length;
     userState.soldSumUAH += finalUAH;
-
-    if (sellPayoutType === 'balance') {
+    if (!isCard) {
         balanceUAH += finalUAH;
         updateBalanceDisplay();
     }
 
-    const now = new Date();
-    const dateStr = now.toLocaleDateString('uk-UA') + ', ' + now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
-    const isCardPayout = sellPayoutType === 'card';
-    transactionsData.unshift({
-        id: Date.now(),
-        type: isCardPayout ? "sell_card" : "sell",
-        titleUk: isCardPayout
-            ? `Продаж скінів на картку (${soldItems.length} шт.)`
-            : `Продаж скінів на баланс (${soldItems.length} шт.)`,
-        titleRu: isCardPayout
-            ? `Продажа скинов на карту (${soldItems.length} шт.)`
-            : `Продажа скинов на баланс (${soldItems.length} шт.)`,
-        titleEn: isCardPayout
-            ? `Skins sold to card (${soldItems.length} pcs)`
-            : `Skins sold to balance (${soldItems.length} pcs)`,
-        date: dateStr,
+    addTransaction({
+        type: isCard ? "sell_card" : "sell",
+        titleUk: `Продаж скінів на ${isCard ? 'картку' : 'баланс'} (${soldItems.length} шт.)`,
+        titleRu: `Продажа скинов на ${isCard ? 'карту' : 'баланс'} (${soldItems.length} шт.)`,
+        titleEn: `Skins sold to ${isCard ? 'card' : 'balance'} (${soldItems.length} pcs)`,
         amountUAH: finalUAH,
         isPlus: true,
-        items: soldItems.map(item => ({
-            weapon: item.weapon,
-            name: item.name,
-            wear: item.wear,
-            priceUAH: item.priceUAH
-        }))
+        items: soldItems.map(({ weapon, name, wear, priceUAH }) => ({ weapon, name, wear, priceUAH }))
     });
 
-    userInventory = userInventory.filter(item => !selectedInventoryIds.has(item.invId));
+    transferSkins(soldItems, []);
     selectedInventoryIds.clear();
-    currentInventoryList = [...userInventory];
-
     renderInventory(currentInventoryList);
+    filterSkins();
     updateSellSummary();
+    showToast(`${isCard ? dict.sell_success_card : dict.sell_success_balance} ${formatMoney(finalUAH, false)}`, "success");
+}
 
-    const msg = sellPayoutType === 'balance'
-        ? `${dict.sell_success_balance} ${formatMoney(finalUAH, false)}`
-        : `${dict.sell_success_card} ${formatMoney(finalUAH, false)}`;
-    showToast(msg, "success");
+function renderTradePage() {
+    const dict = translations[currentLang];
+    const userFiltered = getFilteredSkins(userInventory, { searchId: 'tradeUserSearch' });
+    const siteFiltered = getFilteredSkins(skinsData, filterConfig.trade);
+
+    $('tradeUserInvCount').innerText = userInventory.length;
+    $('tradeSiteInvCount').innerText = siteFiltered.length;
+
+    $('tradeUserGrid').innerHTML = userFiltered.length
+        ? userFiltered.map(item => createSkinCardHTML(item, { mode: 'trade-user', isSelected: tradeOfferIds.has(item.invId), onClickAttr: `toggleTradeUserItem(${item.invId})` })).join('')
+        : `<div style="grid-column: 1/-1; text-align: center; padding: 32px; color: var(--text-secondary);">${dict.inventory_empty}</div>`;
+
+    $('tradeSiteGrid').innerHTML = siteFiltered.length
+        ? siteFiltered.map(item => createSkinCardHTML(item, { mode: 'trade-site', isSelected: tradeReceiveIds.has(item.id), onClickAttr: `toggleTradeSiteItem(${item.id})` })).join('')
+        : `<div style="grid-column: 1/-1; text-align: center; padding: 32px; color: var(--text-secondary);">${dict.trade_empty_site}</div>`;
+
+    updateTradeSummary();
+}
+
+const toggleTradeUserItem = (invId) => toggleSetItem(tradeOfferIds, invId, renderTradePage);
+const toggleTradeSiteItem = (id) => toggleSetItem(tradeReceiveIds, id, renderTradePage);
+
+function clearTradeSelection() {
+    tradeOfferIds.clear();
+    tradeReceiveIds.clear();
+    renderTradePage();
+}
+
+function updateTradeSummary() {
+    const dict = translations[currentLang];
+    const offered = userInventory.filter(i => tradeOfferIds.has(i.invId));
+    const received = skinsData.filter(i => tradeReceiveIds.has(i.id));
+    const diff = received.reduce((s, i) => s + i.priceUAH, 0) - offered.reduce((s, i) => s + i.priceUAH, 0);
+
+    $('tradeOfferSum').innerText = formatMoney(offered.reduce((s, i) => s + i.priceUAH, 0), false);
+    $('tradeOfferCount').innerText = offered.length;
+    $('tradeReceiveSum').innerText = formatMoney(received.reduce((s, i) => s + i.priceUAH, 0), false);
+    $('tradeReceiveCount').innerText = received.length;
+
+    const badge = $('tradeDiffBadge');
+    badge.classList.remove('need-pay', 'get-change');
+    const isEmpty = !offered.length && !received.length;
+    $('tradeExecBtn').disabled = isEmpty;
+
+    if (isEmpty) {
+        $('tradeDiffLabel').innerText = dict.trade_select_prompt;
+        $('tradeDiffAmount').innerText = '';
+    } else if (diff > 0) {
+        badge.classList.add('need-pay');
+        $('tradeDiffLabel').innerText = dict.trade_need_pay;
+        $('tradeDiffAmount').innerText = formatMoney(diff, false);
+    } else if (diff < 0) {
+        badge.classList.add('get-change');
+        $('tradeDiffLabel').innerText = dict.trade_get_change;
+        $('tradeDiffAmount').innerText = `+${formatMoney(Math.abs(diff), false)}`;
+    } else {
+        $('tradeDiffLabel').innerText = dict.trade_equal;
+        $('tradeDiffAmount').innerText = '';
+    }
+}
+
+function executeTrade() {
+    const dict = translations[currentLang];
+    if (!requireAuth()) return;
+
+    const offered = userInventory.filter(i => tradeOfferIds.has(i.invId));
+    const received = skinsData.filter(i => tradeReceiveIds.has(i.id));
+    if (!offered.length && !received.length) return;
+
+    const offerSum = offered.reduce((s, i) => s + i.priceUAH, 0);
+    const receiveSum = received.reduce((s, i) => s + i.priceUAH, 0);
+    const diff = receiveSum - offerSum;
+
+    if (diff > 0 && balanceUAH < diff) return showToast(dict.trade_not_enough_balance, "error");
+
+    balanceUAH -= diff;
+    userState.soldCount += offered.length;
+    userState.soldSumUAH += offerSum;
+    userState.boughtCount += received.length;
+    userState.boughtSumUAH += receiveSum;
+
+    const pickFields = ({ weapon, name, wear, priceUAH }) => ({ weapon, name, wear, priceUAH });
+    addTransaction({
+        type: "trade",
+        titleUk: `Обмін (${offered.length} → ${received.length} шт.)`,
+        titleRu: `Обмен (${offered.length} → ${received.length} шт.)`,
+        titleEn: `Trade (${offered.length} → ${received.length} pcs)`,
+        amountUAH: Math.abs(diff),
+        isPlus: diff <= 0,
+        offeredItems: offered.map(pickFields),
+        receivedItems: received.map(pickFields)
+    });
+
+    transferSkins(offered, received);
+    tradeOfferIds.clear();
+    tradeReceiveIds.clear();
+    updateBalanceDisplay();
+    renderTradePage();
+    filterSkins();
+    showToast(dict.trade_success, "success");
 }
 
 function toggleProfileMenu(event) {
     event.stopPropagation();
-    document.getElementById('profileDropdown').classList.toggle('open');
+    showModal('profileDropdown', !$('profileDropdown').classList.contains('open'));
 }
 
 document.addEventListener('click', (event) => {
-    const dropdown = document.getElementById('profileDropdown');
-    const btn = document.getElementById('profileBurgerBtn');
+    const dropdown = $('profileDropdown'), btn = $('profileBurgerBtn');
     if (dropdown && btn && !dropdown.contains(event.target) && !btn.contains(event.target)) {
         dropdown.classList.remove('open');
     }
 });
 
 function updateUserUI() {
-    const guestBtn = document.getElementById('guestAuthBtn');
-    const profileWrapper = document.getElementById('profileMenuWrapper');
-    const balanceBox = document.getElementById('userBalance');
-    const depositBtn = document.getElementById('headerDepositBtn');
+    const logged = userState.isLoggedIn;
+    $('guestAuthBtn').style.display = logged ? "none" : "flex";
+    $('profileMenuWrapper').style.display = logged ? "block" : "none";
+    $('userBalance').style.display = logged ? "block" : "none";
+    $('headerDepositBtn').style.display = logged ? "inline-block" : "none";
 
-    if (userState.isLoggedIn) {
-        guestBtn.style.display = "none";
-        profileWrapper.style.display = "block";
-        balanceBox.style.display = "block";
-        depositBtn.style.display = "inline-block";
-
-        document.getElementById('headerUsername').innerText = userState.username;
-        document.getElementById('dropdownName').innerText = userState.username;
-        document.getElementById('dropdownEmail').innerText = userState.email;
+    if (logged) {
+        $('headerUsername').innerText = userState.username;
+        $('dropdownName').innerText = userState.username;
+        $('dropdownEmail').innerText = userState.email;
     } else {
-        guestBtn.style.display = "flex";
-        profileWrapper.style.display = "none";
-        balanceBox.style.display = "none";
-        depositBtn.style.display = "none";
-        document.getElementById('profileDropdown').classList.remove('open');
+        $('profileDropdown').classList.remove('open');
     }
 }
 
 function openProfileSection(section) {
-    document.getElementById('profileDropdown').classList.remove('open');
+    $('profileDropdown').classList.remove('open');
     const dict = translations[currentLang];
+    const sections = {
+        profile: ['sectionProfile', dict.menu_profile, renderProfileStats],
+        transactions: ['sectionTransactions', dict.menu_history, renderTransactions],
+        referrals: ['sectionReferrals', dict.menu_referrals, () => $('refEarnedSum').innerText = formatMoney(userState.refEarnedUAH, false)],
+        auth: ['sectionAuth', dict.btn_register_guest, null]
+    };
 
-    document.getElementById('sectionProfile').style.display = 'none';
-    document.getElementById('sectionTransactions').style.display = 'none';
-    document.getElementById('sectionReferrals').style.display = 'none';
-    document.getElementById('sectionAuth').style.display = 'none';
-
-    const titleEl = document.getElementById('profileModalTitle');
-
-    if (section === 'profile') {
-        titleEl.innerText = dict.menu_profile;
-        document.getElementById('sectionProfile').style.display = 'block';
-        renderProfileStats();
-    } else if (section === 'transactions') {
-        titleEl.innerText = dict.menu_history;
-        document.getElementById('sectionTransactions').style.display = 'block';
-        renderTransactions();
-    } else if (section === 'referrals') {
-        titleEl.innerText = dict.menu_referrals;
-        document.getElementById('sectionReferrals').style.display = 'block';
-        document.getElementById('refEarnedSum').innerText = formatMoney(userState.refEarnedUAH, false);
-    } else if (section === 'auth') {
-        titleEl.innerText = dict.btn_register_guest;
-        document.getElementById('sectionAuth').style.display = 'block';
-    }
-
-    document.getElementById('profileModal').classList.add('open');
+    Object.entries(sections).forEach(([key, [elId, title, initFn]]) => {
+        $(elId).style.display = key === section ? 'block' : 'none';
+        if (key === section) {
+            $('profileModalTitle').innerText = title;
+            initFn?.();
+        }
+    });
+    showModal('profileModal', true);
 }
 
-function closeProfileModal() {
-    document.getElementById('profileModal').classList.remove('open');
-}
+const closeProfileModal = () => showModal('profileModal', false);
 
 function renderProfileStats() {
-    document.getElementById('statBoughtCount').innerText = userState.boughtCount;
-    document.getElementById('statBoughtSum').innerText = formatMoney(userState.boughtSumUAH, false);
-    document.getElementById('statSoldCount').innerText = userState.soldCount;
-    document.getElementById('statSoldSum').innerText = formatMoney(userState.soldSumUAH, false);
-    document.getElementById('statTotalCount').innerText = userState.boughtCount + userState.soldCount;
-    document.getElementById('statTotalSum').innerText = formatMoney(userState.boughtSumUAH + userState.soldSumUAH, false);
-    document.getElementById('tradeUrlInput').value = userState.tradeUrl;
-    document.getElementById('profileEmailInput').value = userState.email;
+    $('statBoughtCount').innerText = userState.boughtCount;
+    $('statBoughtSum').innerText = formatMoney(userState.boughtSumUAH, false);
+    $('statSoldCount').innerText = userState.soldCount;
+    $('statSoldSum').innerText = formatMoney(userState.soldSumUAH, false);
+    $('statTotalCount').innerText = userState.boughtCount + userState.soldCount;
+    $('statTotalSum').innerText = formatMoney(userState.boughtSumUAH + userState.soldSumUAH, false);
+    $('tradeUrlInput').value = userState.tradeUrl;
+    $('profileEmailInput').value = userState.email;
 }
 
 function saveProfileSettings() {
-    const newTrade = document.getElementById('tradeUrlInput').value.trim();
-    const newEmail = document.getElementById('profileEmailInput').value.trim();
+    const newTrade = $('tradeUrlInput').value.trim();
+    const newEmail = $('profileEmailInput').value.trim();
     if (newTrade) userState.tradeUrl = newTrade;
     if (newEmail) userState.email = newEmail;
     updateUserUI();
     showToast(translations[currentLang].settings_saved, "success");
 }
 
-function toggleTxDetails(txId) {
-    const card = document.getElementById(`tx-card-${txId}`);
-    if (card) {
-        card.classList.toggle('open');
-    }
+const toggleTxDetails = (txId) => $(`tx-card-${txId}`)?.classList.toggle('open');
+
+function renderTxItemsList(items, isMinus = false) {
+    return items.map(item => `
+        <div class="tx-skin-item">
+            <div><span>${item.weapon} | ${item.name}</span> <span class="tx-skin-wear">(${item.wear})</span></div>
+            <span class="tx-skin-price ${isMinus ? 'minus' : ''}">${isMinus ? '-' : ''}${formatMoney(item.priceUAH, false)}</span>
+        </div>
+    `).join('');
 }
 
 function renderTransactions() {
-    const list = document.getElementById('transactionsList');
     const dict = translations[currentLang];
-    list.innerHTML = '';
+    const txIcons = {
+        deposit: '💳',
+        deposit_crypto: '🪙',
+        sell_card: '💳',
+        buy: '🛒',
+        sell: '💰',
+        trade: '⇄',
+        ref: '🎁'
+    };
 
-    transactionsData.forEach(tx => {
+    $('transactionsList').innerHTML = transactionsData.map(tx => {
         const title = currentLang === 'uk' ? tx.titleUk : (currentLang === 'ru' ? tx.titleRu : tx.titleEn);
-        let icon = '🎁';
-        if (tx.type === 'deposit' || tx.type === 'sell_card') {
-            icon = '💳';
-        } else if (tx.type === 'buy') {
-            icon = '🛒';
-        } else if (tx.type === 'sell') {
-            icon = '💰';
+        const icon = txIcons[tx.type] || '🎁';
+        const isTrade = tx.type === 'trade';
+        const hasItems = isTrade ? (tx.offeredItems?.length || tx.receivedItems?.length) : tx.items?.length;
+
+        let itemsHtml = '';
+        if (hasItems) {
+            const inner = isTrade
+                ? (tx.offeredItems?.length ? `<div class="tx-group-label minus">− ${dict.tx_gave}</div>${renderTxItemsList(tx.offeredItems, true)}` : '') +
+                  (tx.receivedItems?.length ? `<div class="tx-group-label plus">+ ${dict.tx_received}</div>${renderTxItemsList(tx.receivedItems, false)}` : '')
+                : renderTxItemsList(tx.items);
+            itemsHtml = `<div class="tx-details" onclick="event.stopPropagation()">${inner}</div>`;
         }
-        const sign = tx.isPlus ? '+' : '-';
-        const cls = tx.isPlus ? 'plus' : 'minus';
-        const hasItems = Array.isArray(tx.items) && tx.items.length > 0;
 
-        const itemsHtml = hasItems
-            ? `<div class="tx-details">
-                ${tx.items.map(item => `
-                    <div class="tx-skin-item">
-                        <div>
-                            <span>${item.weapon} | ${item.name}</span>
-                            <span class="tx-skin-wear">(${item.wear})</span>
-                        </div>
-                        <span class="tx-skin-price">${formatMoney(item.priceUAH, false)}</span>
-                    </div>
-                `).join('')}
-               </div>`
-            : '';
-
-        list.innerHTML += `
+        return `
             <div class="tx-card ${hasItems ? 'has-items' : ''}" id="tx-card-${tx.id}" ${hasItems ? `onclick="toggleTxDetails(${tx.id})"` : ''}>
                 <div class="tx-row">
                     <div class="tx-left">
                         <div class="tx-icon">${icon}</div>
-                        <div>
-                            <div class="tx-title">${title}</div>
-                            <div class="tx-date">${tx.date}</div>
-                        </div>
+                        <div><div class="tx-title">${title}</div><div class="tx-date">${tx.date}</div></div>
                     </div>
                     <div class="tx-right">
                         <div>
-                            <div class="tx-amount ${cls}">${sign}${formatMoney(tx.amountUAH, false)}</div>
+                            <div class="tx-amount ${tx.isPlus ? 'plus' : 'minus'}">${tx.isPlus ? '+' : '-'}${formatMoney(tx.amountUAH, false)}</div>
                             <div class="tx-status">${dict.tx_completed}</div>
                         </div>
                         ${hasItems ? '<span class="tx-arrow">▼</span>' : ''}
@@ -958,13 +940,12 @@ function renderTransactions() {
                 ${itemsHtml}
             </div>
         `;
-    });
+    }).join('');
 }
 
 function copyRefLink() {
-    const input = document.getElementById('refLinkInput');
-    input.select();
-    navigator.clipboard.writeText(input.value);
+    $('refLinkInput').select();
+    navigator.clipboard.writeText($('refLinkInput').value);
     showToast(translations[currentLang].ref_copied, "info");
 }
 
@@ -983,7 +964,7 @@ function logoutAccount() {
 }
 
 function changeLanguage() {
-    currentLang = document.getElementById('langSelect').value;
+    currentLang = $('langSelect').value;
     const dict = translations[currentLang];
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -991,69 +972,63 @@ function changeLanguage() {
         if (dict[key]) el.innerText = dict[key];
     });
 
-    document.getElementById('searchInput').placeholder = dict.search_placeholder;
-    document.getElementById('sellSearchInput').placeholder = dict.sell_search_placeholder;
-    document.getElementById('priceFrom').placeholder = dict.price_from;
-    document.getElementById('priceTo').placeholder = dict.price_to;
+    const placeholders = {
+        searchInput: dict.search_placeholder,
+        sellSearchInput: dict.sell_search_placeholder,
+        tradeUserSearch: dict.trade_user_search,
+        tradeSiteSearch: dict.trade_site_search,
+        priceFrom: dict.price_from,
+        priceTo: dict.price_to,
+        tradePriceFrom: dict.price_from,
+        tradePriceTo: dict.price_to
+    };
+    Object.entries(placeholders).forEach(([id, text]) => { if ($(id)) $(id).placeholder = text; });
+
     updateUserUI();
     updateDepositLabels();
-    renderSkins(currentSkinsList);
+    filterSkins();
     renderInventory(currentInventoryList);
     updateSellSummary();
+    renderTradePage();
     renderCart();
 }
 
 function changeCurrency() {
-    currentCurrency = document.getElementById('currencySelect').value;
-    const cfg = currencyConfig[currentCurrency];
-
-    document.getElementById('depositAmount').value = cfg.defaultDeposit;
+    currentCurrency = $('currencySelect').value;
+    $('depositAmount').value = currencyConfig[currentCurrency].defaultDeposit;
     updateBalanceDisplay();
     updateDepositLabels();
     renderQuickAmounts();
     calculateTotal();
-    renderSkins(currentSkinsList);
+    filterSkins();
     renderInventory(currentInventoryList);
     updateSellSummary();
+    renderTradePage();
     renderCart();
     renderProfileStats();
     renderTransactions();
-    document.getElementById('refEarnedSum').innerText = formatMoney(userState.refEarnedUAH, false);
-}
-
-function updateDepositLabels() {
-    const dict = translations[currentLang];
-    const cfg = currencyConfig[currentCurrency];
-    document.getElementById('depositLabel').innerText = `${dict.deposit_label} (${cfg.symbol})`;
-}
-
-function renderQuickAmounts() {
-    const cfg = currencyConfig[currentCurrency];
-    const container = document.getElementById('quickAmounts');
-    container.innerHTML = '';
-
-    cfg.presets.forEach(val => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.innerText = currentCurrency === 'UAH' ? `+${val} ₴` : `+${cfg.symbol}${val}`;
-        btn.onclick = () => setAmount(val);
-        container.appendChild(btn);
-    });
+    $('refEarnedSum').innerText = formatMoney(userState.refEarnedUAH, false);
 }
 
 function renderSkins(data) {
-    const grid = document.getElementById('skinsGrid');
-    const dict = translations[currentLang];
-    grid.innerHTML = data.map(skin => createSkinCardHTML(skin, {
-        mode: 'buy',
-        btnText: dict.btn_buy
-    })).join('');
+    $('skinsGrid').innerHTML = data.map(skin => createSkinCardHTML(skin, { mode: 'buy', btnText: translations[currentLang].btn_buy })).join('');
+}
+
+function filterSkins() {
+    currentSkinsList = getFilteredSkins(skinsData, filterConfig.buy);
+    renderSkins(currentSkinsList);
+}
+
+const sortSkins = () => filterSkins();
+
+function updateCartCounter() {
+    $('cartCount').innerText = cart.length;
+    $('cartDrawerCount').innerText = cart.length;
 }
 
 function addToCart(skinId) {
     const skin = skinsData.find(s => s.id === skinId);
     if (!skin) return;
-
     cart.push({ ...skin, cartItemId: Date.now() + Math.random() });
     updateCartCounter();
     renderCart();
@@ -1072,215 +1047,170 @@ function clearCart() {
     renderCart();
 }
 
-function updateCartCounter() {
-    document.getElementById('cartCount').innerText = cart.length;
-    document.getElementById('cartDrawerCount').innerText = cart.length;
-}
-
 function renderCart() {
-    const container = document.getElementById('cartItemsContainer');
-    const dict = translations[currentLang];
-    container.innerHTML = '';
-
-    if (cart.length === 0) {
-        container.innerHTML = `<div class="cart-empty">${dict.cart_empty}</div>`;
-        document.getElementById('cartTotalPrice').innerText = formatMoney(0, false);
+    if (!cart.length) {
+        $('cartItemsContainer').innerHTML = `<div class="cart-empty">${translations[currentLang].cart_empty}</div>`;
+        $('cartTotalPrice').innerText = formatMoney(0, false);
         return;
     }
 
-    let totalUAH = 0;
-
-    cart.forEach(item => {
-        totalUAH += item.priceUAH;
-        const row = `
-            <div class="cart-item">
-                <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/64x48/1A2130/8B95A7?text=CS2'">
-                <div class="cart-item-info">
-                    <div class="cart-item-title">${item.weapon} | ${item.name}</div>
-                    <div class="cart-item-meta">${item.wear} • Float: ${item.float}</div>
-                    <div class="cart-item-price">${formatMoney(item.priceUAH, false)}</div>
-                </div>
-                <button class="cart-remove-btn" onclick="removeFromCart(${item.cartItemId})">🗑</button>
+    $('cartItemsContainer').innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <img src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/64x48/1A2130/8B95A7?text=CS2'">
+            <div class="cart-item-info">
+                <div class="cart-item-title">${item.weapon} | ${item.name}</div>
+                <div class="cart-item-meta">${item.wear} • Float: ${item.float}</div>
+                <div class="cart-item-price">${formatMoney(item.priceUAH, false)}</div>
             </div>
-        `;
-        container.innerHTML += row;
-    });
-
-    document.getElementById('cartTotalPrice').innerText = formatMoney(totalUAH, false);
+            <button class="cart-remove-btn" onclick="removeFromCart(${item.cartItemId})">🗑</button>
+        </div>
+    `).join('');
+    $('cartTotalPrice').innerText = formatMoney(cart.reduce((sum, i) => sum + i.priceUAH, 0), false);
 }
 
 function checkoutCart() {
     const dict = translations[currentLang];
-    if (cart.length === 0) return;
-
-    if (!userState.isLoggedIn) {
-        closeCartModal();
-        openProfileSection('auth');
-        showToast(dict.auth_required, "info");
-        return;
-    }
+    if (!cart.length || !requireAuth('cartModal')) return;
 
     const totalUAH = cart.reduce((sum, item) => sum + item.priceUAH, 0);
+    if (balanceUAH < totalUAH) return showToast(dict.not_enough_funds, "error");
 
-    if (balanceUAH < totalUAH) {
-        showToast(dict.not_enough_funds, "error");
-        return;
-    }
-
-    const boughtItems = cart.map(item => ({
-        weapon: item.weapon,
-        name: item.name,
-        wear: item.wear,
-        priceUAH: item.priceUAH
-    }));
-    const boughtCount = boughtItems.length;
+    const boughtItems = cart.map(({ weapon, name, wear, priceUAH }) => ({ weapon, name, wear, priceUAH }));
     balanceUAH -= totalUAH;
-    userState.boughtCount += boughtCount;
+    userState.boughtCount += boughtItems.length;
     userState.boughtSumUAH += totalUAH;
 
-    const now = new Date();
-    const dateStr = now.toLocaleDateString('uk-UA') + ', ' + now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
-    transactionsData.unshift({
-        id: Date.now(),
+    addTransaction({
         type: "buy",
-        titleUk: `Купівля скінів (${boughtCount} шт.)`,
-        titleRu: `Покупка скинов (${boughtCount} шт.)`,
-        titleEn: `Skins purchase (${boughtCount} pcs)`,
-        date: dateStr,
+        titleUk: `Купівля скінів (${boughtItems.length} шт.)`,
+        titleRu: `Покупка скинов (${boughtItems.length} шт.)`,
+        titleEn: `Skins purchase (${boughtItems.length} pcs)`,
         amountUAH: totalUAH,
         isPlus: false,
         items: boughtItems
     });
 
+    transferSkins([], cart);
     updateBalanceDisplay();
     clearCart();
+    filterSkins();
+    renderInventory(currentInventoryList);
     closeCartModal();
     showToast(dict.purchase_success, "success");
 }
 
-function openCartModal() {
-    renderCart();
-    document.getElementById('cartModal').classList.add('open');
-}
+const openCartModal = () => { renderCart(); showModal('cartModal', true); };
+const closeCartModal = () => showModal('cartModal', false);
 
-function closeCartModal() {
-    document.getElementById('cartModal').classList.remove('open');
-}
+const updateDepositLabels = () => $('depositLabel').innerText = `${translations[currentLang].deposit_label} (${currencyConfig[currentCurrency].symbol})`;
 
-function filterSkins() {
-    const query = document.getElementById('searchInput').value.toLowerCase();
-    currentSkinsList = skinsData.filter(s => 
-        s.name.toLowerCase().includes(query) || 
-        s.weapon.toLowerCase().includes(query)
-    );
-    sortSkins(false);
-}
-
-function sortSkins(refilter = true) {
-    const sortType = document.getElementById('sortSelect').value;
-    if (refilter) {
-        const query = document.getElementById('searchInput').value.toLowerCase();
-        currentSkinsList = skinsData.filter(s => 
-            s.name.toLowerCase().includes(query) || 
-            s.weapon.toLowerCase().includes(query)
-        );
-    }
-
-    if (sortType === 'price-asc') {
-        currentSkinsList.sort((a, b) => a.priceUAH - b.priceUAH);
-    } else if (sortType === 'price-desc') {
-        currentSkinsList.sort((a, b) => b.priceUAH - a.priceUAH);
-    }
-    renderSkins(currentSkinsList);
+function renderQuickAmounts() {
+    const cfg = currencyConfig[currentCurrency];
+    $('quickAmounts').innerHTML = cfg.presets.map(val => {
+        const label = currentCurrency === 'UAH' ? `+${val} ₴` : `+${cfg.symbol}${val}`;
+        return `<button type="button" onclick="setAmount(${val})">${label}</button>`;
+    }).join('');
 }
 
 function openDepositModal() {
-    document.getElementById('depositModal').classList.add('open');
+    showModal('depositModal', true);
     renderQuickAmounts();
     updateDepositLabels();
     calculateTotal();
 }
 
-function closeDepositModal() {
-    document.getElementById('depositModal').classList.remove('open');
-}
+const closeDepositModal = () => showModal('depositModal', false);
+const closeModalOnBg = (event, modalId) => { if (event.target.id === modalId) showModal(modalId, false); };
 
-function closeModalOnBg(event, modalId) {
-    if (event.target.id === modalId) {
-        document.getElementById(modalId).classList.remove('open');
-    }
-}
-
-function selectMethod(cardElement, bonusPercent) {
-    document.querySelectorAll('.method-card').forEach(c => c.classList.remove('active'));
-    cardElement.classList.add('active');
+function selectMethod(cardElement, bonusPercent, method = 'card') {
+    setActiveElement('.method-card', cardElement);
     currentBonusPercent = bonusPercent;
+    currentDepositMethod = method;
     calculateTotal();
 }
 
 function setAmount(amount) {
-    document.getElementById('depositAmount').value = amount;
+    $('depositAmount').value = amount;
     calculateTotal();
 }
 
 function calculateTotal() {
     const dict = translations[currentLang];
     const cfg = currencyConfig[currentCurrency];
-    const amount = Number(document.getElementById('depositAmount').value) || 0;
-    const bonus = Number((amount * currentBonusPercent).toFixed(currentCurrency === 'UAH' ? 0 : 2));
-    const totalReceive = Number((amount + bonus).toFixed(currentCurrency === 'UAH' ? 0 : 2));
+    const decimals = currentCurrency === 'UAH' ? 0 : 2;
+    const amount = Number($('depositAmount').value) || 0;
+    const bonus = Number((amount * currentBonusPercent).toFixed(decimals));
+    const totalReceive = Number((amount + bonus).toFixed(decimals));
+    const formatRaw = (val) => currentCurrency === 'UAH' ? `${val.toLocaleString('uk-UA')} ${cfg.symbol}` : `${cfg.symbol}${val.toLocaleString('uk-UA')}`;
 
-    const formatRaw = (val) => currentCurrency === 'UAH'
-        ? `${val.toLocaleString('uk-UA')} ${cfg.symbol}`
-        : `${cfg.symbol}${val.toLocaleString('uk-UA')}`;
+    $('payTotal').innerText = formatRaw(amount);
+    $('receiveTotal').innerText = formatRaw(totalReceive);
 
-    document.getElementById('payTotal').innerText = formatRaw(amount);
-    document.getElementById('receiveTotal').innerText = formatRaw(totalReceive);
-
-    const banner = document.getElementById('bonusBanner');
+    const banner = $('bonusBanner');
+    banner.style.display = currentBonusPercent > 0 ? 'block' : 'none';
     if (currentBonusPercent > 0) {
-        banner.style.display = 'block';
         banner.innerHTML = `${dict.bonus_text} +${Math.round(currentBonusPercent * 100)}%: <strong>+${formatRaw(bonus)}</strong> ${dict.on_balance}`;
-    } else {
-        banner.style.display = 'none';
     }
 }
 
 function processDeposit() {
-    const cfg = currencyConfig[currentCurrency];
-    const dict = translations[currentLang];
-    const amount = Number(document.getElementById('depositAmount').value) || 0;
+    const amount = Number($('depositAmount').value) || 0;
     if (amount <= 0) return;
 
-    const bonus = amount * currentBonusPercent;
-    const totalInSelectedCurrency = amount + bonus;
-    const addedUAH = totalInSelectedCurrency / cfg.rate;
+    const addedUAH = (amount + amount * currentBonusPercent) / currencyConfig[currentCurrency].rate;
     balanceUAH += addedUAH;
 
-    const now = new Date();
-    const dateStr = now.toLocaleDateString('uk-UA') + ', ' + now.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
-    transactionsData.unshift({
-        id: Date.now(),
-        type: "deposit",
-        titleUk: "Поповнення балансу",
-        titleRu: "Пополнение баланса",
-        titleEn: "Balance deposit",
-        date: dateStr,
+    const isCrypto = currentDepositMethod === 'crypto';
+    addTransaction({
+        type: isCrypto ? "deposit_crypto" : "deposit",
+        titleUk: isCrypto ? "Поповнення (Криптовалюта)" : "Поповнення балансу",
+        titleRu: isCrypto ? "Пополнение (Криптовалюта)" : "Пополнение баланса",
+        titleEn: isCrypto ? "Deposit (Crypto)" : "Balance deposit",
         amountUAH: addedUAH,
         isPlus: true
     });
 
     updateBalanceDisplay();
     closeDepositModal();
-    showToast(`${dict.balance_topped} ${formatMoney(addedUAH, true)}`, "success");
+    showToast(`${translations[currentLang].balance_topped} ${formatMoney(addedUAH, true)}`, "success");
 }
 
-document.getElementById('sellCardInput').addEventListener('input', function (e) {
-    const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 16);
-    e.target.value = digitsOnly.replace(/(\d{4})(?=\d)/g, '$1 ');
+$('sellCardInput').addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
 });
+
+async function loadRealSkinImages() {
+    try {
+        const res = await fetch('https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins.json');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const allSkins = await res.json();
+
+        const findImage = (weapon, name) => {
+            const target = `${weapon} | ${name}`.toLowerCase();
+            const match = allSkins.find(s => s.name?.replace('★ ', '').toLowerCase() === target)
+                || allSkins.find(s => s.name?.toLowerCase().includes(target));
+            return match ? match.image : null;
+        };
+
+        [...skinsData, ...userInventory].forEach(item => {
+            const img = findImage(item.weapon, item.name);
+            if (img) item.img = img;
+        });
+
+        currentSkinsList = [...skinsData];
+        currentInventoryList = [...userInventory];
+
+        filterSkins();
+        if ($('sellPage').style.display !== 'none') renderInventory(currentInventoryList);
+        if ($('tradePage').style.display !== 'none') renderTradePage();
+        renderCart();
+    } catch (e) {
+        console.warn('Не удалось загрузить картинки из CSGO-API:', e);
+    }
+}
 
 updateBalanceDisplay();
 updateUserUI();
-renderSkins(skinsData);
+filterSkins();
 renderCart();
+loadRealSkinImages();

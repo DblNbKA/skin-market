@@ -8,6 +8,7 @@
 </head>
 <body>
 
+    <!-- ===== ШАПКА САЙТА (HEADER) ===== -->
     <header>
         <div class="logo" onclick="switchPage('buy')" style="cursor: pointer;">
             🦊 <div>FOX<span>SKINS</span></div>
@@ -15,7 +16,7 @@
         <nav class="nav-links">
             <a href="#" id="navBuy" class="active" onclick="switchPage('buy'); return false;" data-i18n="nav_buy">Купити скіни</a>
             <a href="#" id="navSell" onclick="switchPage('sell'); return false;" data-i18n="nav_sell">Продати скіни</a>
-            <a href="#" onclick="showToast(translations[currentLang].coming_soon, 'info'); return false;" data-i18n="nav_trade">Обмін</a>
+            <a href="#" id="navTrade" onclick="switchPage('trade'); return false;" data-i18n="nav_trade">Обмін</a>
             <a href="#" onclick="showToast(translations[currentLang].coming_soon, 'info'); return false;" data-i18n="nav_faq">FAQ</a>
         </nav>
         <div class="header-actions">
@@ -71,42 +72,44 @@
         </div>
     </header>
 
+    <!-- ===== СТРАНИЦА ПОКУПКИ СКИНОВ ===== -->
     <div class="container" id="buyPage">
-        
+        <!-- Блок фильтров -->
         <aside class="sidebar">
             <div class="filter-group">
                 <div class="filter-title" data-i18n="filter_price">Ціна</div>
                 <div class="price-inputs">
-                    <input type="number" class="input-field" id="priceFrom" placeholder="Від 0">
-                    <input type="number" class="input-field" id="priceTo" placeholder="До 200 000">
+                    <input type="number" class="input-field" id="priceFrom" placeholder="Від 0" oninput="filterSkins()">
+                    <input type="number" class="input-field" id="priceTo" placeholder="До 200 000" oninput="filterSkins()">
                 </div>
             </div>
 
             <div class="filter-group">
                 <div class="filter-title" data-i18n="filter_wear">Якість (Знос)</div>
                 <div class="checkbox-list">
-                    <label class="checkbox-item"><input type="checkbox" checked> <span data-i18n="wear_fn">Прямо із заводу (FN)</span></label>
-                    <label class="checkbox-item"><input type="checkbox" checked> <span data-i18n="wear_mw">Трохи поношене (MW)</span></label>
-                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="wear_ft">Після польових (FT)</span></label>
-                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="wear_ww">Поношене (WW)</span></label>
-                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="wear_bs">Загартоване в боях (BS)</span></label>
+                    <label class="checkbox-item"><input type="checkbox" class="buy-wear-filter" value="FN" onchange="filterSkins()"> <span data-i18n="wear_fn">Прямо із заводу (FN)</span></label>
+                    <label class="checkbox-item"><input type="checkbox" class="buy-wear-filter" value="MW" onchange="filterSkins()"> <span data-i18n="wear_mw">Трохи поношене (MW)</span></label>
+                    <label class="checkbox-item"><input type="checkbox" class="buy-wear-filter" value="FT" onchange="filterSkins()"> <span data-i18n="wear_ft">Після польових (FT)</span></label>
+                    <label class="checkbox-item"><input type="checkbox" class="buy-wear-filter" value="WW" onchange="filterSkins()"> <span data-i18n="wear_ww">Поношене (WW)</span></label>
+                    <label class="checkbox-item"><input type="checkbox" class="buy-wear-filter" value="BS" onchange="filterSkins()"> <span data-i18n="wear_bs">Загартоване в боях (BS)</span></label>
                 </div>
             </div>
 
             <div class="filter-group">
                 <div class="filter-title" data-i18n="filter_type">Тип зброї</div>
                 <div class="checkbox-list">
-                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="type_knives">Ножі</span></label>
-                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="type_gloves">Рукавички</span></label>
-                    <label class="checkbox-item"><input type="checkbox" checked> <span data-i18n="type_rifles">Гвинтівки</span></label>
-                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="type_pistols">Пістолети</span></label>
-                    <label class="checkbox-item"><input type="checkbox"> <span data-i18n="type_sniper">Снайперські</span></label>
+                    <label class="checkbox-item"><input type="checkbox" class="buy-type-filter" value="knife" onchange="filterSkins()"> <span data-i18n="type_knives">Ножі</span></label>
+                    <label class="checkbox-item"><input type="checkbox" class="buy-type-filter" value="gloves" onchange="filterSkins()"> <span data-i18n="type_gloves">Рукавички</span></label>
+                    <label class="checkbox-item"><input type="checkbox" class="buy-type-filter" value="rifle" onchange="filterSkins()"> <span data-i18n="type_rifles">Гвинтівки</span></label>
+                    <label class="checkbox-item"><input type="checkbox" class="buy-type-filter" value="pistol" onchange="filterSkins()"> <span data-i18n="type_pistols">Пістолети</span></label>
+                    <label class="checkbox-item"><input type="checkbox" class="buy-type-filter" value="sniper" onchange="filterSkins()"> <span data-i18n="type_sniper">Снайперські</span></label>
                 </div>
             </div>
 
-            <button class="btn-primary" style="width: 100%;" onclick="applyFiltersToast()" data-i18n="btn_apply">Застосувати фільтри</button>
+            <button type="button" class="btn-primary" style="width: 100%;" onclick="resetBuyFilters()" data-i18n="btn_reset">Скинути</button>
         </aside>
 
+        <!-- Каталог магазина -->
         <main>
             <div class="catalog-header">
                 <input type="text" id="searchInput" class="input-field search-box" placeholder="🔍 Пошук за назвою скіна (наприклад, Asiimov, Fade)..." onkeyup="filterSkins()">
@@ -119,11 +122,12 @@
             </div>
 
             <div class="skins-grid" id="skinsGrid"></div>
-        </main>
-
+        </main>        
     </div>
 
+    <!-- ===== СТРАНИЦА ПРОДАЖИ СКИНОВ ===== -->
     <div class="sell-container" id="sellPage" style="display: none;">
+        <!-- Инвентарь пользователя -->
         <div class="sell-inventory-panel">
             <div class="catalog-header">
                 <div class="sell-header-left">
@@ -140,6 +144,7 @@
             <div class="skins-grid" id="inventoryGrid"></div>
         </div>
 
+        <!-- Панель оформления продажи -->
         <aside class="sell-checkout-panel">
             <div class="sell-panel-header">
                 <h3 data-i18n="sell_summary_title">Миттєвий продаж скінів</h3>
@@ -191,6 +196,102 @@
         </aside>
     </div>
 
+    <!-- ===== СТРАНИЦА ОБМЕНА СКИНОВ ===== -->
+    <div class="trade-container" id="tradePage" style="display: none;">
+        <!-- Верхняя панель обмена -->
+        <div class="trade-top-bar">
+            <div class="trade-side-summary left">
+                <div class="trade-side-label" data-i18n="trade_you_offer">Ви віддаєте</div>
+                <div class="trade-side-value" id="tradeOfferSum">0 ₴</div>
+                <div class="trade-side-count"><span id="tradeOfferCount">0</span> <span data-i18n="trade_items_short">предм.</span></div>
+            </div>
+
+            <div class="trade-center-controls">
+                <div class="trade-diff-badge" id="tradeDiffBadge">
+                    <span id="tradeDiffLabel" data-i18n="trade_select_prompt">Оберіть скіни для обміну</span>
+                    <strong id="tradeDiffAmount"></strong>
+                </div>
+                <button class="btn-primary trade-exec-btn" id="tradeExecBtn" onclick="executeTrade()" disabled data-i18n="btn_trade_now">
+                    ⇄ Обміняти скіни
+                </button>
+                <button class="btn-secondary trade-clear-btn" onclick="clearTradeSelection()" data-i18n="btn_reset">Скинути</button>
+            </div>
+
+            <div class="trade-side-summary right">
+                <div class="trade-side-label" data-i18n="trade_you_receive">Ви отримуєте</div>
+                <div class="trade-side-value receive" id="tradeReceiveSum">0 ₴</div>
+                <div class="trade-side-count"><span id="tradeReceiveCount">0</span> <span data-i18n="trade_items_short">предм.</span></div>
+            </div>
+        </div>
+
+        <div class="trade-columns">
+            <!-- Инвентарь пользователя -->
+            <section class="trade-panel">
+                <div class="trade-panel-header">
+                    <h3>🎮 <span data-i18n="trade_your_inv">Ваш інвентар</span></h3>
+                    <span class="inventory-badge" id="tradeUserInvCount">0</span>
+                </div>
+                <div class="trade-search-row">
+                    <input type="text" id="tradeUserSearch" class="input-field" placeholder="🔍 Пошук у вашому інвентарі..." oninput="renderTradePage()">
+                    <button class="btn-secondary" onclick="refreshInventory(); renderTradePage();" title="Оновити">🔄</button>
+                </div>
+                <div class="skins-grid trade-grid" id="tradeUserGrid"></div>
+            </section>
+
+            <!-- Фильтры (только для инвентаря магазина) -->
+            <aside class="sidebar trade-filters-panel">
+                <div class="filter-group">
+                    <div class="filter-title" data-i18n="filter_price">Ціна</div>
+                    <div class="price-inputs">
+                        <input type="number" class="input-field" id="tradePriceFrom" placeholder="Від 0" oninput="renderTradePage()">
+                        <input type="number" class="input-field" id="tradePriceTo" placeholder="До 200 000" oninput="renderTradePage()">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title" data-i18n="filter_wear">Якість (Знос)</div>
+                    <div class="checkbox-list">
+                        <label class="checkbox-item"><input type="checkbox" class="trade-wear-filter" value="FN" onchange="renderTradePage()"> <span data-i18n="wear_fn">Прямо із заводу (FN)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" class="trade-wear-filter" value="MW" onchange="renderTradePage()"> <span data-i18n="wear_mw">Трохи поношене (MW)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" class="trade-wear-filter" value="FT" onchange="renderTradePage()"> <span data-i18n="wear_ft">Після польових (FT)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" class="trade-wear-filter" value="WW" onchange="renderTradePage()"> <span data-i18n="wear_ww">Поношене (WW)</span></label>
+                        <label class="checkbox-item"><input type="checkbox" class="trade-wear-filter" value="BS" onchange="renderTradePage()"> <span data-i18n="wear_bs">Загартоване в боях (BS)</span></label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title" data-i18n="filter_type">Тип зброї</div>
+                    <div class="checkbox-list">
+                        <label class="checkbox-item"><input type="checkbox" class="trade-type-filter" value="knife" onchange="renderTradePage()"> <span data-i18n="type_knives">Ножі</span></label>
+                        <label class="checkbox-item"><input type="checkbox" class="trade-type-filter" value="gloves" onchange="renderTradePage()"> <span data-i18n="type_gloves">Рукавички</span></label>
+                        <label class="checkbox-item"><input type="checkbox" class="trade-type-filter" value="rifle" onchange="renderTradePage()"> <span data-i18n="type_rifles">Гвинтівки</span></label>
+                        <label class="checkbox-item"><input type="checkbox" class="trade-type-filter" value="pistol" onchange="renderTradePage()"> <span data-i18n="type_pistols">Пістолети</span></label>
+                        <label class="checkbox-item"><input type="checkbox" class="trade-type-filter" value="sniper" onchange="renderTradePage()"> <span data-i18n="type_sniper">Снайперські</span></label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary" style="width: 100%;" onclick="resetTradeFilters()" data-i18n="btn_reset">Скинути</button>
+            </aside>
+
+            <!-- Инвентарь магазина -->
+            <section class="trade-panel">
+                <div class="trade-panel-header">
+                    <h3>🦊 <span data-i18n="trade_site_inv">Інвентар FOX-SKINS</span></h3>
+                    <span class="inventory-badge" id="tradeSiteInvCount">0</span>
+                </div>
+                <div class="trade-search-row">
+                    <input type="text" id="tradeSiteSearch" class="input-field" placeholder="🔍 Пошук скінів бота..." oninput="renderTradePage()">
+                    <select class="sort-select" id="tradeSiteSort" onchange="renderTradePage()">
+                        <option value="price-desc" data-i18n="sort_desc">Спочатку дорожчі</option>
+                        <option value="price-asc" data-i18n="sort_asc">Спочатку дешевші</option>
+                    </select>
+                </div>
+                <div class="skins-grid trade-grid" id="tradeSiteGrid"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ===== МОДАЛЬНОЕ ОКНО ПОПОЛНЕНИЯ БАЛАНСА ===== -->
     <div class="modal-overlay" id="depositModal" onclick="closeModalOnBg(event, 'depositModal')">
         <div class="modal-window">
             <div class="modal-header">
@@ -199,12 +300,12 @@
             </div>
 
             <div class="payment-methods">
-                <div class="method-card active" onclick="selectMethod(this, 0.05)">
+                <div class="method-card active" onclick="selectMethod(this, 0.05, 'card')">
                     <span class="method-badge" data-i18n="bonus_5">+5% бонус</span>
                     <div class="method-title" data-i18n="pay_card">💳 Картка Visa / Mastercard</div>
                     <div class="method-sub">Приват24, Monobank, PUMB</div>
                 </div>
-                <div class="method-card" onclick="selectMethod(this, 0.03)">
+                <div class="method-card" onclick="selectMethod(this, 0.03, 'wallet')">
                     <span class="method-badge" data-i18n="bonus_3">+3% бонус</span>
                     <div class="method-title">📱 Apple Pay / Google Pay</div>
                     <div class="method-sub" data-i18n="pay_wallet_sub">Швидка оплата в 1 клік</div>
@@ -214,7 +315,7 @@
                     <div class="method-title" data-i18n="pay_skins">🔫 Скінами CS2</div>
                     <div class="method-sub" data-i18n="pay_skins_sub">Миттєвий обмін</div>
                 </div>
-                <div class="method-card" onclick="selectMethod(this, 0.05)">
+                <div class="method-card" onclick="selectMethod(this, 0.05, 'crypto')">
                     <span class="method-badge" data-i18n="bonus_5">+5% бонус</span>
                     <div class="method-title" data-i18n="pay_crypto">🪙 Криптовалюта</div>
                     <div class="method-sub">USDT (TRC20), TON, BTC</div>
@@ -241,6 +342,7 @@
         </div>
     </div>
 
+    <!-- ===== МОДАЛЬНОЕ ОКНО ПРОФИЛЯ / ИСТОРИИ / РЕФЕРАЛОВ / АВТОРИЗАЦИИ ===== -->
     <div class="modal-overlay" id="profileModal" onclick="closeModalOnBg(event, 'profileModal')">
         <div class="modal-window modal-wide">
             <div class="modal-header">
@@ -248,6 +350,7 @@
                 <button class="modal-close" onclick="closeProfileModal()">✕</button>
             </div>
 
+            <!-- Профиль и статистика -->
             <div id="sectionProfile" class="profile-section">
                 <div class="stats-grid">
                     <div class="stat-card">
@@ -287,10 +390,12 @@
                 </div>
             </div>
 
+            <!-- История транзакций -->
             <div id="sectionTransactions" class="profile-section" style="display: none;">
                 <div class="tx-list" id="transactionsList"></div>
             </div>
 
+            <!-- Реферальная система -->
             <div id="sectionReferrals" class="profile-section" style="display: none;">
                 <div class="ref-banner">
                     <div class="ref-percent">5%</div>
@@ -320,6 +425,7 @@
                 </div>
             </div>
 
+            <!-- Авторизация через Steam -->
             <div id="sectionAuth" class="profile-section" style="display: none;">
                 <div class="steam-auth-box">
                     <div class="steam-auth-icon">🎮</div>
@@ -333,6 +439,7 @@
         </div>
     </div>
 
+    <!-- ===== КОРЗИНА ===== -->
     <div class="modal-overlay cart-overlay" id="cartModal" onclick="closeModalOnBg(event, 'cartModal')">
         <div class="cart-drawer">
             <div class="modal-header">
@@ -355,6 +462,7 @@
         </div>
     </div>
 
+    <!-- ===== УВЕДОМЛЕНИЯ ===== -->
     <div class="toast-container" id="toastContainer"></div>
 
     <script src="script.js"></script>
