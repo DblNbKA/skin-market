@@ -7,7 +7,7 @@ load_dotenv()
 STEAM_API_KEY = os.getenv("STEAM_API_KEY", "")
 
 
-def get_steam_profile(steam_id: str) -> dict:
+def get_steam_profile(steam_id):
     if not STEAM_API_KEY:
         raise ValueError("Не задан STEAM_API_KEY в файле .env")
 
