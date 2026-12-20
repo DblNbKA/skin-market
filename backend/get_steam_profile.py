@@ -14,7 +14,7 @@ def get_steam_profile(steam_id):
     url = "https://api.steampowered.com/ISteamUser/GetPlayerSummaries/v2/"
     params = {
         "key": STEAM_API_KEY,
-        "steamids": steam_id,
+        "steamids": steam_id
     }
 
     with httpx.Client(timeout=10.0) as client:
@@ -32,10 +32,3 @@ def get_steam_profile(steam_id):
         "username": player.get("personaname", ""),
         "avatar_url": player.get("avatarfull", ""),
     }
-
-
-if __name__ == "__main__":
-    test_steam_id = "76561198012345678"
-    profile = get_steam_profile(test_steam_id)
-    print("Никнейм:", profile["username"])
-    print("Аватарка:", profile["avatar_url"])
