@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from auth import router as auth_router
+from inventory import router as inventory_router
+from rates import router as rates_router
 
 app = FastAPI(title="FOX-SKINS API")
 
@@ -16,7 +18,8 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
-
+app.include_router(inventory_router)
+app.include_router(rates_router)
 
 @app.get("/")
 def health_check():

@@ -1,3 +1,5 @@
+const API_URL = "http://localhost:8000";
+
 let skinsData = [
     { id: 1, weapon: "AK-47", name: "Asiimov", wear: "FT", float: 0.2145, priceUAH: 1550, discount: "-18%", rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsZGHyd4_Bd1RvNQ7T_FDrw-_ng5Pu75iY1zI97bhLsvQz" },
     { id: 2, weapon: "AWP", name: "Neo-Noir", wear: "FN", float: 0.0412, priceUAH: 1890, discount: "-22%", rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJF-dKxmomZqPv9NLPF2DoAvJBy2rrH9NSh2wDi_RVkZm-hI9fAdwQ6Z1qB-FG-x-fng5Pu75iY17W38_6R" },
@@ -9,14 +11,7 @@ let skinsData = [
     { id: 8, weapon: "AWP", name: "Asiimov", wear: "FT", float: 0.2510, priceUAH: 5100, discount: "-14%", rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJF-dKxmomZqPv9NLPF2DoAvJBy2rrH9NSh2wDi_RVkZm-hI9fAdwQ6Z1qB-FG-x-fng5Pu75iY17W38_6R" }
 ];
 
-let userInventory = [
-    { invId: 501, weapon: "AK-47", name: "Redline", wear: "FT", float: 0.1840, priceUAH: 950, rarity: "rarity-classified", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsZGHyd4_Bd1RvNQ7T_FDrw-_ng5Pu75iY1zI97bhLsvQz" },
-    { invId: 502, weapon: "M4A4", name: "The Emperor", wear: "MW", float: 0.0892, priceUAH: 2150, rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alDLbUlWNQ5sV1g_zMyoD0mlOx5UVrN2H6d4eQdgJsaF_W_gW9x-bmgp646p_Lm3JhuXMn4X_D30vgtE6vG64" },
-    { invId: 503, weapon: "AWP", name: "Hyper Beast", wear: "FT", float: 0.2410, priceUAH: 1420, rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJF-dKxmomZqPv9NLPF2DoAvJBy2rrH9NSh2wDi_RVkZm-hI9fAdwQ6Z1qB-FG-x-fng5Pu75iY17W38_6R" },
-    { invId: 504, weapon: "USP-S", name: "Cortex", wear: "FN", float: 0.0321, priceUAH: 480, rarity: "rarity-classified", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWdY781lxOrH9tyl2wfk_EVrYmz1cY-VcwFsM1CEq1K9k-vth5G4vZ7Ky3M1vSMl4XfD30vg23V_7-c" },
-    { invId: 505, weapon: "Desert Eagle", name: "Printstream", wear: "MW", float: 0.1105, priceUAH: 2680, rarity: "rarity-covert", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PLZTjlH7du6kb-HnvD8J_XVkjoFuMYiiLqUrNTwjQ" },
-    { invId: 506, weapon: "Glock-18", name: "Vogue", wear: "FN", float: 0.0214, priceUAH: 390, rarity: "rarity-classified", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0Ob3djFN79fnzL-cluX5MrfUmm5D8dB-j_r--YXygED6qRBrMjygIteceg9rZAnRqFTvl-vngcK_tJ_IznJn7HQg4CzD30vgeR7J8u8" }
-];
+let userInventory = [];
 
 let transactionsData = [
     { id: 101, type: "deposit", titleUk: "Поповнення (Monobank)", titleRu: "Пополнение (Monobank)", titleEn: "Deposit (Monobank)", date: "11.12.2026, 09:42", amountUAH: 5000, isPlus: true },
@@ -110,12 +105,12 @@ const translations = {
         btn_select_all: "Вибрати всі",
         sell_summary_title: "Миттєвий продаж скінів",
         payout_balance: "💰 На баланс сайту",
-        payout_balance_sub: "Миттєво +15% бонус",
+        payout_balance_sub: "Миттєво",
         payout_card: "💳 На картку UA",
         label_card_number: "Номер банківської картки",
         selected_items: "Вибрано предметів:",
         base_skins_price: "Вартість скінів:",
-        sell_bonus_label: "Бонус за поповнення (+15%):",
+        sell_bonus_label: "Бонус за поповнення:",
         btn_sell_now: "Продати скіни миттєво",
         select_skins_first: "Оберіть хоча б один скін для продажу!",
         enter_card_first: "Введіть повний номер банківської картки (16 цифр)!",
@@ -227,12 +222,12 @@ const translations = {
         btn_select_all: "Выбрать все",
         sell_summary_title: "Мгновенная продажа скинов",
         payout_balance: "💰 На баланс сайта",
-        payout_balance_sub: "Мгновенно +15% бонус",
+        payout_balance_sub: "Мгновенно",
         payout_card: "💳 На карту UA",
         label_card_number: "Номер банковской карты",
         selected_items: "Выбрано предметов:",
         base_skins_price: "Стоимость скинов:",
-        sell_bonus_label: "Бонус за пополнение (+15%):",
+        sell_bonus_label: "Бонус за пополнение:",
         btn_sell_now: "Продать скины мгновенно",
         select_skins_first: "Выберите хотя бы один скин для продажи!",
         enter_card_first: "Введите полный номер банковской карты (16 цифр)!",
@@ -344,12 +339,12 @@ const translations = {
         btn_select_all: "Select All",
         sell_summary_title: "Instant Skin Sale",
         payout_balance: "💰 Site Balance",
-        payout_balance_sub: "Instant +15% bonus",
+        payout_balance_sub: "Instant",
         payout_card: "💳 Bank Card",
         label_card_number: "Bank Card Number",
         selected_items: "Items selected:",
         base_skins_price: "Skins value:",
-        sell_bonus_label: "Deposit bonus (+15%):",
+        sell_bonus_label: "Deposit bonus:",
         btn_sell_now: "Sell Skins Instantly",
         select_skins_first: "Select at least one skin to sell!",
         enter_card_first: "Enter a full 16-digit bank card number!",
@@ -421,6 +416,7 @@ let tradeReceiveIds = new Set();
 let userState = {
     isLoggedIn: false,
     username: "SteamUser_UA",
+    avatarUrl: "",
     email: "steam_linked@fox-skins.ua",
     tradeUrl: "https://steamcommunity.com/tradeoffer/new/?partner=19482710&token=xK9pLm2Q",
     boughtCount: 14,
@@ -642,9 +638,35 @@ function filterInventory() {
     renderInventory(currentInventoryList);
 }
 
-function refreshInventory() {
-    currentInventoryList = [...userInventory];
-    renderInventory(currentInventoryList);
+async function loadSteamInventory() {
+    try {
+        const res = await fetch(`${API_URL}/api/inventory`, {
+            credentials: "include"
+        });
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            console.warn("Не удалось загрузить инвентарь:", err.detail || res.status);
+            if (res.status === 403) {
+                showToast("Инвентарь Steam скрыт. Сделайте его публичным.", "error");
+            }
+            return;
+        }
+        const data = await res.json();
+        if (Array.isArray(data.items)) {
+            userInventory = data.items;
+            currentInventoryList = [...userInventory];
+            if ($('sellPage').style.display !== 'none') renderInventory(currentInventoryList);
+            if ($('tradePage').style.display !== 'none') renderTradePage();
+            updateSellSummary();
+        }
+    } catch (e) {
+        console.warn("Ошибка запроса инвентаря:", e);
+    }
+}
+
+async function refreshInventory() {
+    if (!requireAuth()) return;
+    await loadSteamInventory();
     showToast(translations[currentLang].inventory_refreshed, "info");
 }
 
@@ -652,14 +674,13 @@ function selectPayoutMethod(tabEl, type) {
     setActiveElement('.payout-tab', tabEl);
     sellPayoutType = type;
     $('sellCardGroup').style.display = type === 'card' ? 'block' : 'none';
-    $('sellBonusLine').style.display = type === 'balance' ? 'flex' : 'none';
+    if ($('sellBonusLine')) $('sellBonusLine').style.display = 'none';
     updateSellSummary();
 }
 
 function updateSellSummary() {
     const selectedItems = userInventory.filter(item => selectedInventoryIds.has(item.invId));
     const baseUAH = selectedItems.reduce((sum, item) => sum + item.priceUAH, 0);
-    const bonusUAH = sellPayoutType === 'balance' ? Math.round(baseUAH * 0.15) : 0;
 
     $('selectedSellCount').innerText = selectedItems.length;
     $('selectedSellList').innerHTML = selectedItems.map(item => `
@@ -670,8 +691,8 @@ function updateSellSummary() {
     `).join('');
 
     $('sellBaseTotal').innerText = formatMoney(baseUAH, false);
-    $('sellBonusTotal').innerText = `+${formatMoney(bonusUAH, false)}`;
-    $('sellFinalTotal').innerText = formatMoney(baseUAH + bonusUAH, false);
+    if ($('sellBonusLine')) $('sellBonusLine').style.display = 'none';
+    $('sellFinalTotal').innerText = formatMoney(baseUAH, false);
 }
 
 function confirmSellSkins() {
@@ -685,7 +706,7 @@ function confirmSellSkins() {
     const soldItems = userInventory.filter(item => selectedInventoryIds.has(item.invId));
     const baseUAH = soldItems.reduce((sum, item) => sum + item.priceUAH, 0);
     const isCard = sellPayoutType === 'card';
-    const finalUAH = baseUAH + (isCard ? 0 : Math.round(baseUAH * 0.15));
+    const finalUAH = baseUAH;
 
     userState.soldCount += soldItems.length;
     userState.soldSumUAH += finalUAH;
@@ -837,6 +858,14 @@ function updateUserUI() {
         $('headerUsername').innerText = userState.username;
         $('dropdownName').innerText = userState.username;
         $('dropdownEmail').innerText = userState.email;
+        const avatarEl = $('headerAvatar');
+        if (avatarEl && userState.avatarUrl) {
+            if (avatarEl.tagName === "IMG") {
+                avatarEl.src = userState.avatarUrl;
+            } else {
+                avatarEl.innerHTML = `<img src="${userState.avatarUrl}" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover;">`;
+            }
+        }
     } else {
         $('profileDropdown').classList.remove('open');
     }
@@ -875,13 +904,29 @@ function renderProfileStats() {
     $('profileEmailInput').value = userState.email;
 }
 
-function saveProfileSettings() {
+async function saveProfileSettings() {
     const newTrade = $('tradeUrlInput').value.trim();
     const newEmail = $('profileEmailInput').value.trim();
-    if (newTrade) userState.tradeUrl = newTrade;
-    if (newEmail) userState.email = newEmail;
-    updateUserUI();
-    showToast(translations[currentLang].settings_saved, "success");
+
+    try {
+        const res = await fetch(`${API_URL}/api/profile`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ email: newEmail, trade_url: newTrade })
+        });
+
+        if (res.ok) {
+            userState.tradeUrl = newTrade;
+            userState.email = newEmail;
+            updateUserUI();
+            showToast(translations[currentLang].settings_saved, "success");
+        } else {
+            showToast(translations[currentLang].auth_required, "error");
+        }
+    } catch (e) {
+        console.warn("Ошибка сохранения профиля:", e);
+    }
 }
 
 const toggleTxDetails = (txId) => $(`tx-card-${txId}`)?.classList.toggle('open');
@@ -950,17 +995,68 @@ function copyRefLink() {
 }
 
 function loginViaSteam() {
-    userState.isLoggedIn = true;
-    updateUserUI();
-    updateBalanceDisplay();
-    closeProfileModal();
-    showToast(translations[currentLang].login_success, "success");
+    window.location.href = `${API_URL}/auth/steam`;
 }
 
-function logoutAccount() {
+async function logoutAccount() {
+    try {
+        await fetch(`${API_URL}/auth/logout`, {
+            method: "POST",
+            credentials: "include"
+        });
+    } catch (e) {
+        console.warn("Ошибка при выходе:", e);
+    }
     userState.isLoggedIn = false;
+    userInventory = [];
+    currentInventoryList = [];
+    selectedInventoryIds.clear();
+    tradeOfferIds.clear();
     updateUserUI();
-    showToast(translations[currentLang].logged_out, "info");
+    window.location.reload();
+}
+
+async function loadExchangeRates() {
+    try {
+        const res = await fetch(`${API_URL}/api/rates`);
+        if (!res.ok) return;
+        const data = await res.json();
+
+        if (data.multipliers) {
+            if (data.multipliers.USD > 0) currencyConfig.USD.rate = data.multipliers.USD;
+            if (data.multipliers.EUR > 0) currencyConfig.EUR.rate = data.multipliers.EUR;
+        }
+
+        updateBalanceDisplay();
+        filterSkins();
+        renderInventory(currentInventoryList);
+        updateSellSummary();
+        renderTradePage();
+        renderCart();
+    } catch (e) {
+        console.warn("Не удалось загрузить курсы валют с бэкенда:", e);
+    }
+}
+
+async function loadCurrentUser() {
+    try {
+        const res = await fetch(`${API_URL}/api/me`, { credentials: "include" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.isLoggedIn && data.user) {
+            userState.isLoggedIn = true;
+            userState.username = data.user.username;
+            userState.avatarUrl = data.user.avatar_url || "";
+            userState.email = data.user.email || "";
+            userState.tradeUrl = data.user.trade_url || "";
+            balanceUAH = Number(data.user.balance_uah) || 0;
+            updateUserUI();
+            updateBalanceDisplay();
+            loadSteamInventory();
+        }
+    } catch (e) {
+        console.warn("Бэкенд недоступен:", e);
+    }
 }
 
 function changeLanguage() {
@@ -1214,3 +1310,5 @@ updateUserUI();
 filterSkins();
 renderCart();
 loadRealSkinImages();
+loadExchangeRates();
+loadCurrentUser();

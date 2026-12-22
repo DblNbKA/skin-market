@@ -71,6 +71,7 @@ async def auth_steam_return(request: Request):
         value=steam_id,
         httponly=True,
         samesite="lax",
+        secure=False,
     )
     return response
 
